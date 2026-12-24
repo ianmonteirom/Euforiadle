@@ -8,7 +8,7 @@ export const montarAviso = (agora, inicio, site, marcar) => {
   const numero = Math.max(0, Math.round((Date.parse(hoje) - Date.parse(inicio)) / DIA)) + 1;
   return {
     username: 'Euforiadle',
-    avatar_url: `${site}icone-grande.png`,
+    avatar_url: `${site}icone-grande.png?v=1.5.1`,
     content: marcar ? '@everyone Há um novo segredo no Euforiadle!' : 'Teste do Euforiadle, sem marcar ninguém.',
     allowed_mentions: { parse: marcar ? ['everyone'] : [] },
     embeds: [
