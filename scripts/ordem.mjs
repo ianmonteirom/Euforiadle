@@ -3,6 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const PADRAO = { arquivo: 'src/data/ordem.json', semente: 20261224 };
 const TOKEN = { arquivo: 'src/data/ordem-token.json', semente: 20270611 };
+const EMOJI = { arquivo: 'src/data/ordem-emoji.json', semente: 20270918 };
 const VOLTAS_FUTURAS = 5;
 const DISTANCIA = 15;
 const DISTANCIA_ENTRE_MODOS = 7;
@@ -10,9 +11,11 @@ const DIA = 86400000;
 
 const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
 const personagens = JSON.parse(await readFile('src/data/personagens.json', 'utf8'));
+const emojis = existsSync('src/data/emojis.json') ? JSON.parse(await readFile('src/data/emojis.json', 'utf8')) : {};
 const temArte = (p) => existsSync(`public/img/g/${p.imagem}`);
 const candidatosPadrao = personagens.filter((p) => p.sorteavel && (!p.imagem || temArte(p))).map((p) => p.id);
 const candidatosToken = personagens.filter((p) => p.sorteavel && p.imagem && temArte(p)).map((p) => p.id);
+const candidatosEmoji = personagens.filter((p) => p.sorteavel && emojis[p.id]).map((p) => p.id);
 
 const gerador = (semente) => () => {
   semente = (semente + 0x6d2b79f5) | 0;
@@ -40,11 +43,13 @@ const novaVolta = (candidatos, anterior, semente) => {
   ];
 };
 
-const afastar = (volta, fixos, anteriores, outra) => {
+const afastar = (volta, fixos, anteriores, outras) => {
   const saida = [...volta];
   const cabe = (id, i) => {
     const dia = anteriores.length + i;
-    const vizinhos = outra.slice(Math.max(0, dia - DISTANCIA_ENTRE_MODOS), dia + DISTANCIA_ENTRE_MODOS + 1);
+    const vizinhos = outras.flatMap((outra) =>
+      outra.slice(Math.max(0, dia - DISTANCIA_ENTRE_MODOS), dia + DISTANCIA_ENTRE_MODOS + 1),
+    );
     const recentes = anteriores.slice(Math.max(0, dia - DISTANCIA));
     return !vizinhos.includes(id) && !recentes.includes(id);
   };
@@ -58,7 +63,7 @@ const afastar = (volta, fixos, anteriores, outra) => {
 
 const zerar = process.argv.includes('--zerar');
 
-const gerar = async ({ arquivo, semente }, candidatos, inicio, outra = []) => {
+const gerar = async ({ arquivo, semente }, candidatos, inicio, outras = []) => {
   const nova = zerar || !existsSync(arquivo);
   const ordem = nova
     ? { inicio, semente, voltas: [embaralhar(candidatos, semente)] }
@@ -80,12 +85,12 @@ const gerar = async ({ arquivo, semente }, candidatos, inicio, outra = []) => {
       candidatos.filter((id) => !presentes.has(id)),
       ordem.semente + voltas.length,
     );
-    voltas.push(afastar([...jogados, ...futuros, ...novos], fixos, voltas.flat(), outra));
+    voltas.push(afastar([...jogados, ...futuros, ...novos], fixos, voltas.flat(), outras));
     break;
   }
   for (let i = 0; i < VOLTAS_FUTURAS; i++) {
     const volta = novaVolta(candidatos, voltas.at(-1), ordem.semente + voltas.length);
-    voltas.push(afastar(volta, 0, voltas.flat(), outra));
+    voltas.push(afastar(volta, 0, voltas.flat(), outras));
   }
   await writeFile(arquivo, `${JSON.stringify({ ...ordem, voltas }, null, 1)}\n`);
   console.log(`${arquivo}: ${candidatos.length} personagens no sorteio, ${voltas.flat().length} dias gravados desde ${ordem.inicio}`);
@@ -93,4 +98,6 @@ const gerar = async ({ arquivo, semente }, candidatos, inicio, outra = []) => {
 };
 
 const padrao = await gerar(PADRAO, candidatosPadrao, hoje);
-if (candidatosToken.length) await gerar(TOKEN, candidatosToken, padrao.inicio, padrao.voltas.flat());
+const outras = [padrao.voltas.flat()];
+if (candidatosToken.length) outras.push((await gerar(TOKEN, candidatosToken, padrao.inicio, outras)).voltas.flat());
+if (candidatosEmoji.length) await gerar(EMOJI, candidatosEmoji, padrao.inicio, outras);
