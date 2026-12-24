@@ -2,10 +2,12 @@ import { comparar, corDoCampo } from './comparar';
 import { VIDAS } from './progresso';
 import type { Cor, Personagem } from './tipos';
 
+const titulo = (nome: string, numero: number, chutes: Personagem[], resposta: Personagem) =>
+  `${nome} nº ${numero}: ${chutes.some((c) => c.id === resposta.id) ? chutes.length : 'X'}/${VIDAS}`;
+
 const EMOJI: Record<Cor, string> = { verde: '🟩', vermelho: '🟥', cinza: '⬜' };
 
 export const textoCompartilhar = (numero: number, chutes: Personagem[], resposta: Personagem, endereco: string) => {
-  const venceu = chutes.some((c) => c.id === resposta.id);
   const linhas = chutes.map((chute) =>
     chute.id === resposta.id
       ? EMOJI.verde.repeat(9)
@@ -13,6 +15,11 @@ export const textoCompartilhar = (numero: number, chutes: Personagem[], resposta
           .map((r) => EMOJI[corDoCampo(r)])
           .join(''),
   );
-  const titulo = `Euforiadle nº ${numero}: ${venceu ? chutes.length : 'X'}/${VIDAS}`;
-  return [titulo, '', ...linhas, '', endereco].join('\n').trim();
+  return [titulo('Euforiadle', numero, chutes, resposta), '', ...linhas, '', endereco].join('\n').trim();
+};
+
+export const textoCompartilharToken = (numero: number, chutes: Personagem[], resposta: Personagem, endereco: string) => {
+  const linha = chutes.map((c) => (c.id === resposta.id ? EMOJI.verde : EMOJI.vermelho)).join('');
+  const link = endereco && `${endereco.replace(/\/?$/, '/')}#token`;
+  return [titulo('Euforiadle Token', numero, chutes, resposta), '', linha, '', link].join('\n').trim();
 };

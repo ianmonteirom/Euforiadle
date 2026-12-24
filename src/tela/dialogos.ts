@@ -1,3 +1,4 @@
+import type { IdModo } from '../jogo/modos';
 import { VIDAS } from '../jogo/progresso';
 import { botao, el } from './dom';
 import { logo } from './logo';
@@ -5,30 +6,44 @@ import { logo } from './logo';
 const cor = (classe: string, sinal: string, texto: string) =>
   el('span', { class: `etiqueta ${classe}` }, sinal !== '' && el('span', { class: 'sinal', 'aria-hidden': 'true' }, sinal), texto);
 
-export const comoJogar = () => {
+const ajudaPadrao = () => [
+  el(
+    'p',
+    {},
+    `Todo dia, à meia-noite de Brasília, um personagem ou criatura da campanha vira o segredo do dia. Ele é o mesmo para todo mundo, e você tem ${VIDAS} vidas para descobrir quem é.`,
+  ),
+  el('p', {}, 'Chute um nome. Cada etiqueta da ficha é comparada com o segredo:'),
+  el(
+    'ul',
+    { class: 'legenda' },
+    el('li', {}, cor('verde', '✓', 'Verde'), ' o segredo também tem essa informação.'),
+    el('li', {}, cor('vermelho', '✕', 'Vermelho'), ' o segredo não tem essa informação.'),
+    el('li', {}, cor('vermelho', '↑', 'Seta'), ' a idade ou o tamanho do segredo é maior (↑) ou menor (↓).'),
+    el('li', {}, cor('verde', '✓', '30-40'), ' as idades são faixas de 10 anos. Quem tem 40 fica em 40-50.'),
+    el('li', {}, cor('cinza', '', 'Cinza'), ' informação que ninguém confirmou ainda.'),
+  ),
+  el(
+    'p',
+    {},
+    'Pessoas têm idade, classe e ocupações. Criaturas, entidades e animais têm tamanho. Um campo que não vale para o seu chute não aparece na ficha.',
+  ),
+];
+
+const ajudaToken = () => [
+  el(
+    'p',
+    {},
+    `Todo dia, à meia-noite de Brasília, um token da campanha vira o segredo. Ele aparece bem de perto, é o mesmo para todo mundo, e você tem ${VIDAS} vidas para descobrir de quem é.`,
+  ),
+  el('p', {}, 'Chute um nome. Cada erro gasta uma vida e afasta a imagem. Na última vida, o token aparece inteiro.'),
+  el('p', {}, 'O segredo deste modo não é o mesmo do modo Padrão, e cada modo tem as próprias vidas.'),
+];
+
+export const comoJogar = (modo: IdModo) => {
   const dialogo = el('dialog', { class: 'ajuda', 'aria-labelledby': 'titulo-ajuda' });
   dialogo.append(
     el('h2', { id: 'titulo-ajuda' }, 'Como jogar'),
-    el(
-      'p',
-      {},
-      `Todo dia, à meia-noite de Brasília, um personagem ou criatura da campanha vira o segredo do dia. Ele é o mesmo para todo mundo, e você tem ${VIDAS} vidas para descobrir quem é.`,
-    ),
-    el('p', {}, 'Chute um nome. Cada etiqueta da ficha é comparada com o segredo:'),
-    el(
-      'ul',
-      { class: 'legenda' },
-      el('li', {}, cor('verde', '✓', 'Verde'), ' o segredo também tem essa informação.'),
-      el('li', {}, cor('vermelho', '✕', 'Vermelho'), ' o segredo não tem essa informação.'),
-      el('li', {}, cor('vermelho', '↑', 'Seta'), ' a idade ou o tamanho do segredo é maior (↑) ou menor (↓).'),
-      el('li', {}, cor('verde', '✓', '30-40'), ' as idades são faixas de 10 anos. Quem tem 40 fica em 40-50.'),
-      el('li', {}, cor('cinza', '', 'Cinza'), ' informação que ninguém confirmou ainda.'),
-    ),
-    el(
-      'p',
-      {},
-      'Pessoas têm idade, classe e ocupações. Criaturas, entidades e animais têm tamanho. Um campo que não vale para o seu chute não aparece na ficha.',
-    ),
+    ...(modo === 'token' ? ajudaToken() : ajudaPadrao()),
     el('p', {}, 'Perdeu um dia? Os segredos anteriores ficam em "Dias passados", cada um com o próprio progresso.'),
     botao('Entendi', 'principal', () => dialogo.close()),
   );
@@ -41,7 +56,7 @@ export const abertura = (aoComecar: () => void) =>
     'main',
     { class: 'abertura' },
     logo(),
-    el('p', { class: 'chamada' }, 'Um segredo por dia. Dez vidas para descobrir quem é.'),
+    el('p', { class: 'chamada' }, 'Dois segredos por dia, um em cada modo. Dez vidas para descobrir quem é.'),
     el(
       'div',
       { class: 'aviso' },

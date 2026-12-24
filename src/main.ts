@@ -2,9 +2,11 @@ import '@fontsource/cinzel/latin-700.css';
 import '@fontsource/eb-garamond/latin-400.css';
 import '@fontsource/share-tech-mono/latin-400.css';
 import './estilo.css';
-import ordemBruta from './data/ordem.json';
+import focosBrutos from './data/focos.json';
 import personagensBrutos from './data/personagens.json';
+import { textoCompartilhar, textoCompartilharToken } from './jogo/compartilhar';
 import { dataCurta, diaDe, relogio, segundosAteVirada } from './jogo/dia';
+import { type Modo, modoDoEndereco, outroModo, MODOS } from './jogo/modos';
 import { listarPassados } from './jogo/passados';
 import {
   gravarChutes,
@@ -24,26 +26,43 @@ import { ficha } from './tela/ficha';
 import { telaFinal } from './tela/final';
 import { diasPassados } from './tela/passados';
 import { logo } from './tela/logo';
+import { palpite } from './tela/palpite';
+import { visor } from './tela/visor';
+
+const ENDERECO: string = import.meta.env.VITE_ENDERECO ?? '';
 
 const personagens = personagensBrutos as Personagem[];
+const focos: Record<string, number[]> = focosBrutos;
 const porId = new Map(personagens.map((p) => [p.id, p]));
 const validos = new Set(porId.keys());
 const app = document.querySelector<HTMLElement>('#app')!;
 let pulso = 0;
 
+const abas = (atual: Modo) =>
+  el(
+    'nav',
+    { class: 'abas', 'aria-label': 'Modos de jogo' },
+    ...Object.values(MODOS).map((m) =>
+      el('a', { href: `#${m.id}`, ...(m.id === atual.id ? { 'aria-current': 'page' } : {}) }, m.nome),
+    ),
+  );
+
 const jogar = (escolhido?: string) => {
   clearInterval(pulso);
   const hoje = diaDe(new Date());
+  const modo = modoDoEndereco(location.hash);
+  const noToken = modo.id === 'token';
   const dia = escolhido ?? hoje;
   const ehHoje = dia === hoje;
-  const numero = numeroDoDia(ordemBruta, dia);
-  const resposta = porId.get(idDoDia(ordemBruta, dia))!;
-  const chutes = lerChutes(dia, validos);
+  const numero = numeroDoDia(modo.ordem, dia);
+  const resposta = porId.get(idDoDia(modo.ordem, dia))!;
+  const chutes = lerChutes(modo.chave(dia), validos);
+  const linha = noToken ? palpite : ficha;
   let contagem: HTMLElement | null = null;
 
-  const ajuda = comoJogar();
+  const ajuda = comoJogar(modo.id);
   const passados = diasPassados(
-    () => listarPassados(ordemBruta, diaDe(new Date()), (d) => lerChutes(d, validos)),
+    () => listarPassados(modo.ordem, diaDe(new Date()), (d) => lerChutes(modo.chave(d), validos)),
     (d) => {
       jogar(d);
       scrollTo({ top: 0 });
@@ -56,6 +75,7 @@ const jogar = (escolhido?: string) => {
   const virada = el('div', { class: 'virada', role: 'status' });
   const final = el('div');
   const fichas = el('div', { class: 'fichas', 'aria-live': 'polite' });
+  const token = noToken ? visor(resposta, focos[resposta.id]) : null;
   const vazio = el('p', { class: 'comeco' }, 'O arquivo está em branco. Comece com um nome.');
 
   const { raiz, entrada } = campoDeBusca(
@@ -64,25 +84,39 @@ const jogar = (escolhido?: string) => {
     (p) => {
       if (situacao(chutes, resposta.id) !== 'jogando') return;
       chutes.push(p.id);
-      gravarChutes(dia, chutes);
-      fichas.prepend(ficha(p, resposta, true));
+      gravarChutes(modo.chave(dia), chutes);
+      fichas.prepend(linha(p, resposta, true));
       atualizar(true);
     },
   );
+
+  const convite = () => {
+    const outro = outroModo(modo);
+    const jogados = lerChutes(outro.chave(dia), validos);
+    if (situacao(jogados, idDoDia(outro.ordem, dia)) !== 'jogando') return null;
+    return el('a', { class: 'convite', href: `#${outro.id}` }, `Jogar o modo ${outro.nome}`);
+  };
 
   const atualizar = (rolar = false) => {
     const vidas = vidasRestantes(chutes, resposta.id);
     enchimento.style.width = `${(vidas / VIDAS) * 100}%`;
     numeroVidas.textContent = `${vidas}/${VIDAS}`;
     vida.setAttribute('aria-valuenow', String(vidas));
-    vazio.hidden = chutes.length > 0;
-    if (situacao(chutes, resposta.id) === 'jogando') return;
+    vazio.hidden = noToken || chutes.length > 0;
+    if (situacao(chutes, resposta.id) === 'jogando') {
+      token?.mostrar(chutes.length, rolar);
+      return;
+    }
     raiz.remove();
+    token?.no.remove();
+    const nomes = chutes.map((id) => porId.get(id)!);
+    const texto = noToken ? textoCompartilharToken : textoCompartilhar;
     const fim = telaFinal(
-      numero,
-      chutes.map((id) => porId.get(id)!),
+      nomes,
       resposta,
       ehHoje,
+      () => texto(numero, nomes, resposta, ENDERECO),
+      ehHoje ? convite() : null,
     );
     contagem = fim.contagem;
     final.replaceChildren(fim.no);
@@ -92,12 +126,13 @@ const jogar = (escolhido?: string) => {
     }
   };
 
-  fichas.append(...chutes.map((id) => ficha(porId.get(id)!, resposta)).reverse());
+  fichas.append(...chutes.map((id) => linha(porId.get(id)!, resposta)).reverse());
   app.replaceChildren(
     el('header', {}, el('div', { class: 'topo' }, logo(), vida, raiz)),
     el(
       'main',
-      { class: 'mesa' },
+      { class: noToken ? 'mesa no-token' : 'mesa' },
+      abas(modo),
       el(
         'div',
         { class: 'barra' },
@@ -108,6 +143,7 @@ const jogar = (escolhido?: string) => {
       ),
       virada,
       final,
+      token && token.no,
       vazio,
       fichas,
     ),
@@ -135,6 +171,12 @@ const jogar = (escolhido?: string) => {
     virada.append(el('span', {}, 'Já é outro dia e há um novo segredo.'), botao('Jogar agora', 'principal', () => jogar()));
   }, 1000);
 };
+
+addEventListener('hashchange', () => {
+  if (!document.querySelector('.mesa')) return;
+  jogar();
+  scrollTo({ top: 0 });
+});
 
 if (jaEntrou()) jogar();
 else

@@ -464,7 +464,92 @@ footer {
     transform: translateY(-14px);
   }
 }
+.abas {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.abas a {
+  flex: 0 1 150px;
+  padding: 9px 12px;
+  text-align: center;
+  color: var(--suave);
+  font: 17px/1.5 var(--mono);
+  text-decoration: none;
+  background: var(--papel);
+  border: 1px solid var(--traco);
+  border-radius: 8px;
+}
+.abas a:hover {
+  border-color: var(--rosa-claro);
+}
+.abas [aria-current] {
+  color: #fff;
+  background: #3a0b1c;
+  border-color: var(--rosa);
+}
+.convite {
+  color: var(--rosa-claro);
+  font: 17px var(--mono);
+  padding: 8px 0;
+}
+.visor {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.moldura {
+  width: min(360px, 100%);
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #b01c3c, #4a1423 65%, #1c0b12);
+  border: 1px solid var(--rosa);
+  border-radius: 14px;
+  box-shadow: 0 0 40px #ff1f5540;
+}
+.moldura canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dica {
+  text-align: center;
+  color: var(--suave);
+}
+.no-token .fichas {
+  width: min(460px, 100%);
+  margin: 0 auto;
+  gap: 8px;
+}
+#app:has(.no-token) #sugestoes {
+  max-height: 190px;
+}
+.palpite {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding-right: 16px;
+  overflow: hidden;
+  color: #fff;
+  border-radius: 10px;
+}
+.palpite img {
+  width: 56px;
+  height: 60px;
+  object-fit: cover;
+  object-position: top;
+  background: #0004;
+}
+.palpite h2 {
+  font: 700 18px/1.2 var(--titulo);
+}
 @media (max-width: 620px) {
+  .moldura {
+    width: min(300px, 100%);
+  }
   .ajuda {
     padding: 20px 16px;
   }

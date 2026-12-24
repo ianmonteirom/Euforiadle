@@ -1,16 +1,18 @@
 import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 
-const ARQUIVO = 'src/data/ordem.json';
+const PADRAO = { arquivo: 'src/data/ordem.json', semente: 20261224 };
+const TOKEN = { arquivo: 'src/data/ordem-token.json', semente: 20270611 };
 const VOLTAS_FUTURAS = 5;
 const DISTANCIA = 15;
+const DISTANCIA_ENTRE_MODOS = 7;
 const DIA = 86400000;
 
 const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
 const personagens = JSON.parse(await readFile('src/data/personagens.json', 'utf8'));
-const candidatos = personagens
-  .filter((p) => p.sorteavel && (!p.imagem || existsSync(`public/img/g/${p.imagem}`)))
-  .map((p) => p.id);
+const temArte = (p) => existsSync(`public/img/g/${p.imagem}`);
+const candidatosPadrao = personagens.filter((p) => p.sorteavel && (!p.imagem || temArte(p))).map((p) => p.id);
+const candidatosToken = personagens.filter((p) => p.sorteavel && p.imagem && temArte(p)).map((p) => p.id);
 
 const gerador = (semente) => () => {
   semente = (semente + 0x6d2b79f5) | 0;
@@ -29,7 +31,7 @@ const embaralhar = (lista, semente) => {
   return saida;
 };
 
-const novaVolta = (anterior, semente) => {
+const novaVolta = (candidatos, anterior, semente) => {
   const recentes = new Set(anterior.slice(-DISTANCIA));
   const volta = embaralhar(candidatos, semente);
   return [
@@ -38,35 +40,57 @@ const novaVolta = (anterior, semente) => {
   ];
 };
 
-const zerar = process.argv.includes('--zerar');
-const ordem =
-  !zerar && existsSync(ARQUIVO)
-    ? JSON.parse(await readFile(ARQUIVO, 'utf8'))
-    : { inicio: hoje, semente: 20261224, voltas: [embaralhar(candidatos, 20261224)] };
-
-const passados = Math.max(0, Math.round((Date.parse(hoje) - Date.parse(ordem.inicio)) / DIA));
-const voltas = [];
-let restante = passados;
-for (const volta of ordem.voltas) {
-  if (restante >= volta.length) {
-    voltas.push(volta);
-    restante -= volta.length;
-    continue;
+const afastar = (volta, fixos, anteriores, outra) => {
+  const saida = [...volta];
+  const cabe = (id, i) => {
+    const dia = anteriores.length + i;
+    const vizinhos = outra.slice(Math.max(0, dia - DISTANCIA_ENTRE_MODOS), dia + DISTANCIA_ENTRE_MODOS + 1);
+    const recentes = anteriores.slice(Math.max(0, dia - DISTANCIA));
+    return !vizinhos.includes(id) && !recentes.includes(id);
+  };
+  for (let i = fixos; i < saida.length; i++) {
+    if (cabe(saida[i], i)) continue;
+    const troca = saida.findIndex((id, j) => j >= fixos && j !== i && cabe(id, i) && cabe(saida[i], j));
+    if (troca >= 0) [saida[i], saida[troca]] = [saida[troca], saida[i]];
   }
-  const jogados = volta.slice(0, restante + 1);
-  const futuros = volta.slice(restante + 1).filter((id) => candidatos.includes(id));
-  const presentes = new Set([...jogados, ...futuros]);
-  const novos = embaralhar(
-    candidatos.filter((id) => !presentes.has(id)),
-    ordem.semente + voltas.length,
-  );
-  voltas.push([...jogados, ...futuros, ...novos]);
-  break;
-}
-for (let i = 0; i < VOLTAS_FUTURAS; i++) {
-  voltas.push(novaVolta(voltas.at(-1), ordem.semente + voltas.length));
-}
+  return saida;
+};
 
-const texto = JSON.stringify({ ...ordem, voltas }, null, 1);
-await writeFile(ARQUIVO, `${texto}\n`);
-console.log(`${candidatos.length} personagens no sorteio, ${voltas.flat().length} dias gravados desde ${ordem.inicio}`);
+const zerar = process.argv.includes('--zerar');
+
+const gerar = async ({ arquivo, semente }, candidatos, inicio, outra = []) => {
+  const nova = zerar || !existsSync(arquivo);
+  const ordem = nova
+    ? { inicio, semente, voltas: [embaralhar(candidatos, semente)] }
+    : JSON.parse(await readFile(arquivo, 'utf8'));
+  const passados = Math.max(0, Math.round((Date.parse(hoje) - Date.parse(ordem.inicio)) / DIA));
+  const voltas = [];
+  let restante = passados;
+  for (const volta of ordem.voltas) {
+    if (restante >= volta.length) {
+      voltas.push(volta);
+      restante -= volta.length;
+      continue;
+    }
+    const fixos = nova ? 0 : restante + 1;
+    const jogados = volta.slice(0, fixos);
+    const futuros = volta.slice(fixos).filter((id) => candidatos.includes(id));
+    const presentes = new Set([...jogados, ...futuros]);
+    const novos = embaralhar(
+      candidatos.filter((id) => !presentes.has(id)),
+      ordem.semente + voltas.length,
+    );
+    voltas.push(afastar([...jogados, ...futuros, ...novos], fixos, voltas.flat(), outra));
+    break;
+  }
+  for (let i = 0; i < VOLTAS_FUTURAS; i++) {
+    const volta = novaVolta(candidatos, voltas.at(-1), ordem.semente + voltas.length);
+    voltas.push(afastar(volta, 0, voltas.flat(), outra));
+  }
+  await writeFile(arquivo, `${JSON.stringify({ ...ordem, voltas }, null, 1)}\n`);
+  console.log(`${arquivo}: ${candidatos.length} personagens no sorteio, ${voltas.flat().length} dias gravados desde ${ordem.inicio}`);
+  return { ...ordem, voltas };
+};
+
+const padrao = await gerar(PADRAO, candidatosPadrao, hoje);
+if (candidatosToken.length) await gerar(TOKEN, candidatosToken, padrao.inicio, padrao.voltas.flat());
