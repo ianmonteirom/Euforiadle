@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.5.2 (24/12/2026)
+
+- Símbolo da Euforia menor e circulado por uma mira riscada, no ícone.
+
 ## 1.5.1 (24/12/2026)
 
 - Símbolo da Euforia no lugar do ponto da interrogação, no ícone.
