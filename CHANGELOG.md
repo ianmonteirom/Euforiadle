@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.2.1 (24/12/2026)
+
+- Ícone do site com fundo transparente.
+
 ## 1.2.0 (24/12/2026)
 
 - Título desenhado em neon riscado, inspirado na logo oficial da temporada.
