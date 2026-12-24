@@ -518,12 +518,12 @@ footer {
   text-align: center;
   color: var(--suave);
 }
-.no-token .fichas {
+.simples .fichas {
   width: min(460px, 100%);
   margin: 0 auto;
   gap: 8px;
 }
-#app:has(.no-token) #sugestoes {
+#app:has(.simples) #sugestoes {
   max-height: 190px;
 }
 .palpite {
@@ -545,6 +545,34 @@ footer {
 }
 .palpite h2 {
   font: 700 18px/1.2 var(--titulo);
+}
+.painel {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.emojis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: min(460px, 100%);
+}
+.emojis li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  color: var(--suave);
+  font: 30px/1 var(--mono);
+  background: var(--papel);
+  border: 1px dashed var(--traco);
+  border-radius: 14px;
+}
+.emojis .aberto {
+  font: clamp(38px, 11vw, 58px) / 1 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  background: radial-gradient(circle at 50% 40%, #b01c3c, #4a1423 65%, #1c0b12);
+  border: 1px solid var(--rosa);
+  box-shadow: 0 0 20px #ff1f5533;
 }
 @media (max-width: 620px) {
   .moldura {

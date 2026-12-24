@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { expect, it } from 'vitest';
-import { textoCompartilharToken } from '../src/jogo/compartilhar';
+import { textoCompartilharSimples } from '../src/jogo/compartilhar';
 import { somarDias } from '../src/jogo/dia';
 import { MODOS, modoDoEndereco } from '../src/jogo/modos';
 import { VIDAS } from '../src/jogo/progresso';
@@ -66,6 +66,6 @@ it('o modo Padrão continua lendo o progresso já salvo', () => {
 
 it('compartilha o token sem contar quem é', () => {
   const [a, b] = personagens;
-  const texto = textoCompartilharToken(3, [a, b], b, 'https://exemplo.test/jogo');
+  const texto = textoCompartilharSimples(token, 3, [a, b], b, 'https://exemplo.test/jogo');
   expect(texto).toBe('Euforiadle Token nº 3: 2/10\n\n🟥🟩\n\nhttps://exemplo.test/jogo/#token');
 });

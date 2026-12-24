@@ -1,3 +1,4 @@
+import { EMOJIS } from '../jogo/emojis';
 import type { IdModo } from '../jogo/modos';
 import { VIDAS } from '../jogo/progresso';
 import { botao, el } from './dom';
@@ -36,14 +37,27 @@ const ajudaToken = () => [
     `Todo dia, à meia-noite de Brasília, um token da campanha vira o segredo. Ele aparece bem de perto, é o mesmo para todo mundo, e você tem ${VIDAS} vidas para descobrir de quem é.`,
   ),
   el('p', {}, 'Chute um nome. Cada erro gasta uma vida e afasta a imagem. Na última vida, o token aparece inteiro.'),
-  el('p', {}, 'O segredo deste modo não é o mesmo do modo Padrão, e cada modo tem as próprias vidas.'),
+  el('p', {}, 'O segredo deste modo não é o mesmo dos outros, e cada modo tem as próprias vidas.'),
 ];
+
+const ajudaEmoji = () => [
+  el(
+    'p',
+    {},
+    `Todo dia, à meia-noite de Brasília, um personagem ou criatura da campanha vira o segredo, descrito em ${EMOJIS} emojis. Ele é o mesmo para todo mundo, e você tem ${VIDAS} vidas para descobrir quem é.`,
+  ),
+  el('p', {}, 'Você começa com um emoji. Chute um nome: cada erro gasta uma vida e revela mais um, até aparecerem todos.'),
+  el('p', {}, 'Os emojis falam da aparência, do elemento, do ofício ou da história. Alguns são trocadilhos.'),
+  el('p', {}, 'O segredo deste modo não é o mesmo dos outros, e cada modo tem as próprias vidas.'),
+];
+
+const AJUDAS: Record<IdModo, () => HTMLElement[]> = { padrao: ajudaPadrao, token: ajudaToken, emoji: ajudaEmoji };
 
 export const comoJogar = (modo: IdModo) => {
   const dialogo = el('dialog', { class: 'ajuda', 'aria-labelledby': 'titulo-ajuda' });
   dialogo.append(
     el('h2', { id: 'titulo-ajuda' }, 'Como jogar'),
-    ...(modo === 'token' ? ajudaToken() : ajudaPadrao()),
+    ...AJUDAS[modo](),
     el('p', {}, 'Perdeu um dia? Os segredos anteriores ficam em "Dias passados", cada um com o próprio progresso.'),
     botao('Entendi', 'principal', () => dialogo.close()),
   );
@@ -56,7 +70,7 @@ export const abertura = (aoComecar: () => void) =>
     'main',
     { class: 'abertura' },
     logo(),
-    el('p', { class: 'chamada' }, 'Dois segredos por dia, um em cada modo. Dez vidas para descobrir quem é.'),
+    el('p', { class: 'chamada' }, 'Três segredos por dia, um em cada modo. Dez vidas para descobrir quem é.'),
     el(
       'div',
       { class: 'aviso' },

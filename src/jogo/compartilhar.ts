@@ -1,5 +1,6 @@
 import { comparar, corDoCampo } from './comparar';
 import { VIDAS } from './progresso';
+import type { Modo } from './modos';
 import type { Cor, Personagem } from './tipos';
 
 const titulo = (nome: string, numero: number, chutes: Personagem[], resposta: Personagem) =>
@@ -18,8 +19,14 @@ export const textoCompartilhar = (numero: number, chutes: Personagem[], resposta
   return [titulo('Euforiadle', numero, chutes, resposta), '', ...linhas, '', endereco].join('\n').trim();
 };
 
-export const textoCompartilharToken = (numero: number, chutes: Personagem[], resposta: Personagem, endereco: string) => {
+export const textoCompartilharSimples = (
+  modo: Modo,
+  numero: number,
+  chutes: Personagem[],
+  resposta: Personagem,
+  endereco: string,
+) => {
   const linha = chutes.map((c) => (c.id === resposta.id ? EMOJI.verde : EMOJI.vermelho)).join('');
-  const link = endereco && `${endereco.replace(/\/?$/, '/')}#token`;
-  return [titulo('Euforiadle Token', numero, chutes, resposta), '', linha, '', link].join('\n').trim();
+  const link = endereco && `${endereco.replace(/\/?$/, '/')}#${modo.id}`;
+  return [titulo(`Euforiadle ${modo.nome}`, numero, chutes, resposta), '', linha, '', link].join('\n').trim();
 };

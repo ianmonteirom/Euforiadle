@@ -2,11 +2,12 @@ import '@fontsource/cinzel/latin-700.css';
 import '@fontsource/eb-garamond/latin-400.css';
 import '@fontsource/share-tech-mono/latin-400.css';
 import './estilo.css';
+import emojisBrutos from './data/emojis.json';
 import focosBrutos from './data/focos.json';
 import personagensBrutos from './data/personagens.json';
-import { textoCompartilhar, textoCompartilharToken } from './jogo/compartilhar';
+import { textoCompartilhar, textoCompartilharSimples } from './jogo/compartilhar';
 import { dataCurta, diaDe, relogio, segundosAteVirada } from './jogo/dia';
-import { type Modo, modoDoEndereco, outroModo, MODOS } from './jogo/modos';
+import { type Modo, modoDoEndereco, MODOS, outrosModos } from './jogo/modos';
 import { listarPassados } from './jogo/passados';
 import {
   gravarChutes,
@@ -22,6 +23,7 @@ import type { Personagem } from './jogo/tipos';
 import { campoDeBusca } from './tela/busca';
 import { abertura, comoJogar } from './tela/dialogos';
 import { botao, el } from './tela/dom';
+import { painelEmojis } from './tela/emojis';
 import { ficha } from './tela/ficha';
 import { telaFinal } from './tela/final';
 import { diasPassados } from './tela/passados';
@@ -33,6 +35,7 @@ const ENDERECO: string = import.meta.env.VITE_ENDERECO ?? '';
 
 const personagens = personagensBrutos as Personagem[];
 const focos: Record<string, number[]> = focosBrutos;
+const emojis: Record<string, string[]> = emojisBrutos;
 const porId = new Map(personagens.map((p) => [p.id, p]));
 const validos = new Set(porId.keys());
 const app = document.querySelector<HTMLElement>('#app')!;
@@ -51,13 +54,13 @@ const jogar = (escolhido?: string) => {
   clearInterval(pulso);
   const hoje = diaDe(new Date());
   const modo = modoDoEndereco(location.hash);
-  const noToken = modo.id === 'token';
+  const noPadrao = modo.id === 'padrao';
   const dia = escolhido ?? hoje;
   const ehHoje = dia === hoje;
   const numero = numeroDoDia(modo.ordem, dia);
   const resposta = porId.get(idDoDia(modo.ordem, dia))!;
   const chutes = lerChutes(modo.chave(dia), validos);
-  const linha = noToken ? palpite : ficha;
+  const linha = noPadrao ? ficha : palpite;
   let contagem: HTMLElement | null = null;
 
   const ajuda = comoJogar(modo.id);
@@ -75,7 +78,8 @@ const jogar = (escolhido?: string) => {
   const virada = el('div', { class: 'virada', role: 'status' });
   const final = el('div');
   const fichas = el('div', { class: 'fichas', 'aria-live': 'polite' });
-  const token = noToken ? visor(resposta, focos[resposta.id]) : null;
+  const token = modo.id === 'token' ? visor(resposta, focos[resposta.id]) : null;
+  const painel = modo.id === 'emoji' ? painelEmojis(emojis[resposta.id]) : null;
   const vazio = el('p', { class: 'comeco' }, 'O arquivo está em branco. Comece com um nome.');
 
   const { raiz, entrada } = campoDeBusca(
@@ -91,10 +95,10 @@ const jogar = (escolhido?: string) => {
   );
 
   const convite = () => {
-    const outro = outroModo(modo);
-    const jogados = lerChutes(outro.chave(dia), validos);
-    if (situacao(jogados, idDoDia(outro.ordem, dia)) !== 'jogando') return null;
-    return el('a', { class: 'convite', href: `#${outro.id}` }, `Jogar o modo ${outro.nome}`);
+    const outro = outrosModos(modo).find(
+      (m) => situacao(lerChutes(m.chave(dia), validos), idDoDia(m.ordem, dia)) === 'jogando',
+    );
+    return outro ? el('a', { class: 'convite', href: `#${outro.id}` }, `Jogar o modo ${outro.nome}`) : null;
   };
 
   const atualizar = (rolar = false) => {
@@ -102,20 +106,24 @@ const jogar = (escolhido?: string) => {
     enchimento.style.width = `${(vidas / VIDAS) * 100}%`;
     numeroVidas.textContent = `${vidas}/${VIDAS}`;
     vida.setAttribute('aria-valuenow', String(vidas));
-    vazio.hidden = noToken || chutes.length > 0;
+    vazio.hidden = !noPadrao || chutes.length > 0;
     if (situacao(chutes, resposta.id) === 'jogando') {
       token?.mostrar(chutes.length, rolar);
+      painel?.mostrar(chutes.length);
       return;
     }
     raiz.remove();
     token?.no.remove();
+    painel?.revelar();
     const nomes = chutes.map((id) => porId.get(id)!);
-    const texto = noToken ? textoCompartilharToken : textoCompartilhar;
     const fim = telaFinal(
       nomes,
       resposta,
       ehHoje,
-      () => texto(numero, nomes, resposta, ENDERECO),
+      () =>
+        noPadrao
+          ? textoCompartilhar(numero, nomes, resposta, ENDERECO)
+          : textoCompartilharSimples(modo, numero, nomes, resposta, ENDERECO),
       ehHoje ? convite() : null,
     );
     contagem = fim.contagem;
@@ -131,7 +139,7 @@ const jogar = (escolhido?: string) => {
     el('header', {}, el('div', { class: 'topo' }, logo(), vida, raiz)),
     el(
       'main',
-      { class: noToken ? 'mesa no-token' : 'mesa' },
+      { class: noPadrao ? 'mesa' : 'mesa simples' },
       abas(modo),
       el(
         'div',
@@ -144,6 +152,7 @@ const jogar = (escolhido?: string) => {
       virada,
       final,
       token && token.no,
+      painel && painel.no,
       vazio,
       fichas,
     ),
