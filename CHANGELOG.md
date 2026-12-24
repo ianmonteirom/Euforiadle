@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.6.2 (25/12/2026)
+
+- Quase todas as pessoas agora têm faixa de idade.
+
 ## 1.6.1 (24/12/2026)
 
 - Vanessa na faixa 20-30.
