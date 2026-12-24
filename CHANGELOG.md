@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.6.3 (24/12/2026)
+
+- Corrigido o toque na lista de nomes no celular, que podia não registrar o chute.
+
 ## 1.6.2 (24/12/2026)
 
 - Quase todas as pessoas agora têm faixa de idade.

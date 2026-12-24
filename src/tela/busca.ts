@@ -14,6 +14,7 @@ export const campoDeBusca = (
     placeholder: 'Digite um personagem',
     autocomplete: 'off',
     autocapitalize: 'off',
+    autocorrect: 'off',
     spellcheck: 'false',
     enterkeyhint: 'go',
     role: 'combobox',
@@ -26,6 +27,7 @@ export const campoDeBusca = (
   const raiz = el('div', { class: 'busca' }, entrada, lista);
   let opcoes: Personagem[] = [];
   let ativa = 0;
+  let desenhado = '';
 
   const fechar = () => {
     lista.hidden = true;
@@ -56,6 +58,9 @@ export const campoDeBusca = (
     if (!normalizar(entrada.value)) return fechar();
     lista.hidden = false;
     entrada.setAttribute('aria-expanded', 'true');
+    const desenho = JSON.stringify([normalizar(entrada.value), opcoes.map((p) => p.id)]);
+    if (desenho === desenhado) return;
+    desenhado = desenho;
     if (!opcoes.length) {
       lista.replaceChildren(el('li', { class: 'vazio' }, 'Ninguém com esse nome no arquivo.'));
       return;
@@ -63,15 +68,12 @@ export const campoDeBusca = (
     lista.replaceChildren(
       ...opcoes.map((p, i) => {
         const outro = outroNome(p);
-        const no = el(
+        return el(
           'li',
           { id: `opcao-${i}`, role: 'option' },
           imagemDe(p, 'p'),
           el('span', {}, p.nome, outro ? el('small', {}, outro) : null),
         );
-        no.addEventListener('pointerdown', (e) => e.preventDefault());
-        no.addEventListener('click', () => escolher(p));
-        return no;
       }),
     );
     marcar(0);
@@ -79,13 +81,22 @@ export const campoDeBusca = (
 
   entrada.addEventListener('input', atualizar);
   entrada.addEventListener('focus', atualizar);
-  entrada.addEventListener('blur', fechar);
+  lista.addEventListener('mousedown', (e) => e.preventDefault());
+  lista.addEventListener('click', (e) => {
+    const alvo = document.elementFromPoint(e.clientX, e.clientY)?.closest('li') ?? (e.target as Element).closest('li');
+    const p = opcoes[[...lista.children].indexOf(alvo!)];
+    if (p) escolher(p);
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (!raiz.contains(e.target as Node)) fechar();
+  });
   entrada.addEventListener('keydown', (e) => {
     if (lista.hidden || !opcoes.length) return;
     if (e.key === 'ArrowDown') marcar(ativa + 1);
     else if (e.key === 'ArrowUp') marcar(ativa - 1);
     else if (e.key === 'Enter') escolher(opcoes[ativa]);
     else if (e.key === 'Escape') fechar();
+    else if (e.key === 'Tab') return fechar();
     else return;
     e.preventDefault();
   });
