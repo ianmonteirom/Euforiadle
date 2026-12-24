@@ -1,6 +1,6 @@
 # Histórico de versões
 
-## 1.6.2 (25/12/2026)
+## 1.6.2 (24/12/2026)
 
 - Quase todas as pessoas agora têm faixa de idade.
 
