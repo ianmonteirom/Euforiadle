@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.2.0 (24/12/2026)
+
+- Título desenhado em neon riscado, inspirado na logo oficial da temporada.
+- Cores ajustadas pela logo: neon carmim, céu vermelho, cinza de noite e prata nos nomes.
+
 ## 1.1.0 (24/12/2026)
 
 - Ícone novo do site.

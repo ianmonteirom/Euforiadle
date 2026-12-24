@@ -1,5 +1,6 @@
 import { VIDAS } from '../jogo/progresso';
 import { botao, el } from './dom';
+import { logo } from './logo';
 
 const cor = (classe: string, sinal: string, texto: string) =>
   el('span', { class: `etiqueta ${classe}` }, sinal !== '' && el('span', { class: 'sinal', 'aria-hidden': 'true' }, sinal), texto);
@@ -37,7 +38,7 @@ export const abertura = (aoComecar: () => void) =>
   el(
     'main',
     { class: 'abertura' },
-    el('h1', { class: 'logo' }, 'Euforiadle'),
+    logo(),
     el('p', { class: 'chamada' }, 'Um segredo por dia. Dez vidas para descobrir quem é.'),
     el(
       'div',

@@ -21,6 +21,7 @@ import { abertura, comoJogar } from './tela/dialogos';
 import { botao, el } from './tela/dom';
 import { ficha } from './tela/ficha';
 import { telaFinal } from './tela/final';
+import { logo } from './tela/logo';
 
 const personagens = personagensBrutos as Personagem[];
 const porId = new Map(personagens.map((p) => [p.id, p]));
@@ -80,7 +81,7 @@ const jogar = () => {
 
   fichas.append(...chutes.map((id) => ficha(porId.get(id)!, resposta)).reverse());
   app.replaceChildren(
-    el('header', {}, el('div', { class: 'topo' }, el('h1', { class: 'logo' }, 'Euforiadle'), vida, raiz)),
+    el('header', {}, el('div', { class: 'topo' }, logo(), vida, raiz)),
     el(
       'main',
       { class: 'mesa' },
