@@ -1,7 +1,7 @@
 {
   "name": "euforiadle",
   "private": true,
-  "version": "1.6.3",
+  "version": "1.7.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,6 +10,7 @@
     "test": "vitest run",
     "ordem": "node scripts/ordem.mjs",
     "imagens": "node scripts/imagens.mjs",
+    "focos": "node scripts/focos.mjs",
     "logo": "node scripts/logo.mjs"
   },
   "devDependencies": {

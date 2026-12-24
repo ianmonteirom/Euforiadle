@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.7.0 (24/12/2026)
+
+- Modo novo, Token: descubra de quem é o token a partir de um pedaço ampliado, que se afasta a cada erro. Tem segredo, vidas, dias passados e resultado próprios.
+- Abas para trocar entre os modos Padrão e Token. O progresso do Padrão continua o mesmo.
+
 ## 1.6.3 (24/12/2026)
 
 - Corrigido o toque na lista de nomes no celular, que podia não registrar o chute.

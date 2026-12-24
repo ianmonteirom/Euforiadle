@@ -1,11 +1,8 @@
-import { textoCompartilhar } from '../jogo/compartilhar';
 import { relogio, segundosAteVirada } from '../jogo/dia';
 import { VIDAS } from '../jogo/progresso';
 import type { Personagem } from '../jogo/tipos';
 import { botao, el } from './dom';
 import { imagemDe } from './imagem';
-
-const ENDERECO: string = import.meta.env.VITE_ENDERECO ?? '';
 
 const copiar = async (texto: string, area: HTMLElement, aviso: HTMLElement) => {
   try {
@@ -20,7 +17,13 @@ const copiar = async (texto: string, area: HTMLElement, aviso: HTMLElement) => {
   }
 };
 
-export const telaFinal = (numero: number, chutes: Personagem[], resposta: Personagem, ehHoje: boolean) => {
+export const telaFinal = (
+  chutes: Personagem[],
+  resposta: Personagem,
+  ehHoje: boolean,
+  compartilhar: () => string,
+  convite: HTMLElement | null,
+) => {
   const venceu = chutes.some((c) => c.id === resposta.id);
   const aviso = el('p', { class: 'copiado', role: 'status' });
   const area = el('div');
@@ -41,11 +44,10 @@ export const telaFinal = (numero: number, chutes: Personagem[], resposta: Person
           ? `Você acertou em ${chutes.length} ${chutes.length === 1 ? 'tentativa' : 'tentativas'}.`
           : `Suas ${VIDAS} vidas acabaram.`,
       ),
-      botao('Compartilhar resultado', 'principal', () =>
-        void copiar(textoCompartilhar(numero, chutes, resposta, ENDERECO), area, aviso),
-      ),
+      botao('Compartilhar resultado', 'principal', () => void copiar(compartilhar(), area, aviso)),
       area,
       aviso,
+      convite,
       ehHoje && el('p', { class: 'proximo' }, 'Próximo segredo em ', contagem),
     ),
   );
