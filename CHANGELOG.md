@@ -4,7 +4,6 @@
 
 - Modo novo, Emoji: descubra quem é a partir de quatro emojis, que aparecem um a um a cada erro. Tem segredo, vidas, dias passados e resultado próprios.
 - Ao terminar um modo, o convite leva para o próximo que ainda falta jogar.
-- Hera agora é do elemento Morte.
 
 ## 1.7.0 (24/12/2026)
 

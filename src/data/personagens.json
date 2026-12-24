@@ -311,7 +311,7 @@
     "aliases": [],
     "tipo": "Pessoa",
     "apareceEm": ["T1"],
-    "elemento": ["Morte"],
+    "elemento": ["Conhecimento"],
     "estado": "Morto",
     "associadoA": ["Cães de Caça", "Marcos Krevner", "Projeto Euforia"],
     "idade": "20-30",
