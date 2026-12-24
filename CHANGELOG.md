@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.5.0 (24/12/2026)
+
+- Ícone próprio do Euforiadle no site e no Discord.
+
 ## 1.4.0 (24/12/2026)
 
 - Aviso diário no Discord quando o segredo muda.
