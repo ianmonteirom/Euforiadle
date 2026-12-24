@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.8.1 (25/12/2026)
+
+- Hera agora é do elemento Morte.
+
 ## 1.8.0 (24/12/2026)
 
 - Modo novo, Emoji: descubra quem é a partir de quatro emojis, que aparecem um a um a cada erro. Tem segredo, vidas, dias passados e resultado próprios.
