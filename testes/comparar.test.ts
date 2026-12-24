@@ -11,7 +11,7 @@ const pessoa = (dados: Partial<Personagem> = {}): Personagem => ({
   elemento: ['Sangue'],
   estado: 'Vivo',
   associadoA: ['N-7'],
-  idade: 30,
+  idade: '30-40',
   classe: 'Combatente',
   ocupacoes: ['Guarda'],
   tamanho: null,
@@ -52,9 +52,13 @@ describe('listas', () => {
 });
 
 describe('setas', () => {
+  it('idade na mesma faixa é verde', () => {
+    expect(compararCampo('idade', pessoa({ idade: '30-40' }), pessoa())).toEqual([{ texto: '30-40', cor: 'verde' }]);
+  });
+
   it('idade aponta para a resposta', () => {
-    expect(compararCampo('idade', pessoa({ idade: 12 }), pessoa())[0]).toMatchObject({ cor: 'vermelho', seta: 'mais' });
-    expect(compararCampo('idade', pessoa({ idade: 50 }), pessoa())[0].seta).toBe('menos');
+    expect(compararCampo('idade', pessoa({ idade: '10-20' }), pessoa())[0]).toMatchObject({ cor: 'vermelho', seta: 'mais' });
+    expect(compararCampo('idade', pessoa({ idade: '50-60' }), pessoa())[0].seta).toBe('menos');
   });
   it('tamanho segue Médio, Grande, Enorme', () => {
     expect(compararCampo('tamanho', criatura(), criatura({ tamanho: 'Enorme' }))[0].seta).toBe('mais');

@@ -21,6 +21,7 @@ export const comoJogar = () => {
       el('li', {}, cor('verde', '✓', 'Verde'), ' o segredo também tem essa informação.'),
       el('li', {}, cor('vermelho', '✕', 'Vermelho'), ' o segredo não tem essa informação.'),
       el('li', {}, cor('vermelho', '↑', 'Seta'), ' a idade ou o tamanho do segredo é maior (↑) ou menor (↓).'),
+      el('li', {}, cor('verde', '✓', '30-40'), ' as idades são faixas de 10 anos. Quem tem 40 fica em 40-50.'),
       el('li', {}, cor('cinza', '', 'Cinza'), ' informação que ninguém confirmou ainda.'),
     ),
     el(

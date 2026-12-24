@@ -18,7 +18,7 @@ export interface Personagem {
   elemento: string[] | null;
   estado: string | null;
   associadoA: string[] | null;
-  idade: number | null;
+  idade: string | null;
   classe: string | null;
   ocupacoes: string[] | null;
   tamanho: string | null;

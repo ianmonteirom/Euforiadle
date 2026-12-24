@@ -4,7 +4,7 @@ import type { Campo, Cor, Etiqueta, Personagem, Resultado, Seta } from './tipos'
 const incerto = (p: Personagem, campo: Campo) => p.naoConfirmados.includes(campo);
 
 const ordemDe = (campo: Campo, valor: string | number) =>
-  campo === 'idade' ? Number(valor) : campo === 'tamanho' ? TAMANHOS.indexOf(String(valor)) : null;
+  campo === 'idade' ? parseInt(String(valor), 10) : campo === 'tamanho' ? TAMANHOS.indexOf(String(valor)) : null;
 
 const setaPara = (campo: Campo, chute: string | number, resposta: string | number): Seta | undefined => {
   const de = ordemDe(campo, chute);

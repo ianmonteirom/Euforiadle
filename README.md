@@ -14,7 +14,7 @@ Jogo diário de adivinhação com os personagens da campanha Euforia. Projeto de
 
 ## Editar ou incluir um personagem
 
-1. Edite `src/data/personagens.json`. Para um campo desconhecido, use `null` e ponha o nome do campo em `naoConfirmados`. `null` fora dessa lista quer dizer que o campo não se aplica.
+1. Edite `src/data/personagens.json`. A idade é uma faixa de 10 anos, como `"30-40"`, e quem está na virada vai para a faixa de cima. Para um campo desconhecido, use `null` e ponha o nome do campo em `naoConfirmados`. `null` fora dessa lista quer dizer que o campo não se aplica.
 2. Se houver imagem nova, salve em `imagens-originais/` com o `id` como nome e rode `npm run imagens`.
 3. Rode `npm run ordem` e `npm test`.
 

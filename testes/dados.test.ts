@@ -19,6 +19,10 @@ it('ids são únicos e os valores são conhecidos', () => {
     for (const campo of p.naoConfirmados) expect(CAMPOS, p.id).toContain(campo);
     if (p.tipo === 'Pessoa') expect(p.tamanho, p.id).toBeNull();
     else expect([p.idade, p.classe, p.ocupacoes], p.id).toEqual([null, null, null]);
+    if (p.idade !== null) {
+      const [de, ate] = p.idade.split('-').map(Number);
+      expect([de % 10, ate - de], p.id).toEqual([0, 10]);
+    }
   }
 });
 
