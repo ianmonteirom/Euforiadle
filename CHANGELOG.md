@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 1.1.0 (24/12/2026)
+
+- Ícone novo do site.
+- Paleta em vermelho e rosa, puxada do ícone, no lugar do roxo.
+
 ## 1.0.0 (24/12/2026)
 
 Primeira versão pública.
