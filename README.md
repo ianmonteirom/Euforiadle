@@ -1,0 +1,29 @@
+# Euforiadle
+
+Jogo diário de adivinhação com os personagens da campanha Euforia. Projeto de fã, sem vínculo oficial com Ordem Paranormal.
+
+## Comandos
+
+- `npm install`: prepara o projeto
+- `npm run dev`: abre o jogo no computador
+- `npm test`: roda os testes
+- `npm run imagens`: gera as imagens do site a partir de `imagens-originais/<id>.png`
+- `npm run ordem`: atualiza a ordem do sorteio sem mudar os dias passados
+- `npm run ordem -- --zerar`: recomeça a ordem a partir de hoje (só antes do lançamento)
+- `npm run build`: gera o site em `dist/`
+
+## Editar ou incluir um personagem
+
+1. Edite `src/data/personagens.json`. Para um campo desconhecido, use `null` e ponha o nome do campo em `naoConfirmados`. `null` fora dessa lista quer dizer que o campo não se aplica.
+2. Se houver imagem nova, salve em `imagens-originais/` com o `id` como nome e rode `npm run imagens`.
+3. Rode `npm run ordem` e `npm test`.
+
+## Versões
+
+O número segue `maior.menor.correção` e fica em `package.json`. O rodapé do jogo mostra a versão no ar, e o `CHANGELOG.md` conta o que mudou em cada uma.
+
+- **Correção** (1.0.1): dado, imagem ou texto corrigido.
+- **Menor** (1.1.0): personagem ou recurso novo.
+- **Maior** (2.0.0): mudança grande nas regras.
+
+Para lançar: atualize o `CHANGELOG.md`, rode `npm version patch` (ou `minor`, ou `major`) e envie com `git push --follow-tags`. Cada envio para `main` roda os testes e publica o site.

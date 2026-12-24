@@ -1,0 +1,11 @@
+# Histórico de versões
+
+## 1.0.0 (24/12/2026)
+
+Primeira versão pública.
+
+- Um personagem ou criatura por dia, igual para todo mundo, com troca à meia-noite de Brasília.
+- 10 vidas, busca por nome ou apelido e etiquetas verdes, vermelhas e cinzas.
+- 86 personagens e criaturas para chutar, 84 no sorteio.
+- Tela final com a arte, o resultado para compartilhar e a contagem para o próximo dia.
+- Progresso do dia salvo no navegador.

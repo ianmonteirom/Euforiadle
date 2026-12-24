@@ -1,0 +1,49 @@
+import { VIDAS } from '../jogo/progresso';
+import { botao, el } from './dom';
+
+const cor = (classe: string, sinal: string, texto: string) =>
+  el('span', { class: `etiqueta ${classe}` }, sinal !== '' && el('span', { class: 'sinal', 'aria-hidden': 'true' }, sinal), texto);
+
+export const comoJogar = () => {
+  const dialogo = el('dialog', { class: 'ajuda', 'aria-labelledby': 'titulo-ajuda' });
+  dialogo.append(
+    el('h2', { id: 'titulo-ajuda' }, 'Como jogar'),
+    el(
+      'p',
+      {},
+      `Todo dia, à meia-noite de Brasília, um personagem ou criatura da campanha vira o segredo do dia. Ele é o mesmo para todo mundo, e você tem ${VIDAS} vidas para descobrir quem é.`,
+    ),
+    el('p', {}, 'Chute um nome. Cada etiqueta da ficha é comparada com o segredo:'),
+    el(
+      'ul',
+      { class: 'legenda' },
+      el('li', {}, cor('verde', '✓', 'Verde'), ' o segredo também tem essa informação.'),
+      el('li', {}, cor('vermelho', '✕', 'Vermelho'), ' o segredo não tem essa informação.'),
+      el('li', {}, cor('vermelho', '↑', 'Seta'), ' a idade ou o tamanho do segredo é maior (↑) ou menor (↓).'),
+      el('li', {}, cor('cinza', '', 'Cinza'), ' informação que ninguém confirmou ainda.'),
+    ),
+    el(
+      'p',
+      {},
+      'Pessoas têm idade, classe e ocupações. Criaturas, entidades e animais têm tamanho. Um campo que não vale para o seu chute não aparece na ficha.',
+    ),
+    botao('Entendi', 'principal', () => dialogo.close()),
+  );
+  dialogo.addEventListener('click', (e) => e.target === dialogo && dialogo.close());
+  return dialogo;
+};
+
+export const abertura = (aoComecar: () => void) =>
+  el(
+    'main',
+    { class: 'abertura' },
+    el('h1', { class: 'logo' }, 'Euforiadle'),
+    el('p', { class: 'chamada' }, 'Um segredo por dia. Dez vidas para descobrir quem é.'),
+    el(
+      'div',
+      { class: 'aviso' },
+      el('strong', {}, 'Contém spoilers'),
+      el('p', {}, 'O jogo revela nomes, mortes e criaturas da Temporada 1, da Temporada 2 até o episódio 15 e da Torre do Medo.'),
+    ),
+    botao('Começar', 'principal', aoComecar),
+  );
