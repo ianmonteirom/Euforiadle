@@ -28,6 +28,7 @@ export const comoJogar = () => {
       {},
       'Pessoas têm idade, classe e ocupações. Criaturas, entidades e animais têm tamanho. Um campo que não vale para o seu chute não aparece na ficha.',
     ),
+    el('p', {}, 'Perdeu um dia? Os segredos anteriores ficam em "Dias passados", cada um com o próprio progresso.'),
     botao('Entendi', 'principal', () => dialogo.close()),
   );
   dialogo.addEventListener('click', (e) => e.target === dialogo && dialogo.close());

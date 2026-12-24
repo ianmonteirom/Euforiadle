@@ -20,7 +20,7 @@ const copiar = async (texto: string, area: HTMLElement, aviso: HTMLElement) => {
   }
 };
 
-export const telaFinal = (numero: number, chutes: Personagem[], resposta: Personagem) => {
+export const telaFinal = (numero: number, chutes: Personagem[], resposta: Personagem, ehHoje: boolean) => {
   const venceu = chutes.some((c) => c.id === resposta.id);
   const aviso = el('p', { class: 'copiado', role: 'status' });
   const area = el('div');
@@ -46,7 +46,7 @@ export const telaFinal = (numero: number, chutes: Personagem[], resposta: Person
       ),
       area,
       aviso,
-      el('p', { class: 'proximo' }, 'Próximo segredo em ', contagem),
+      ehHoje && el('p', { class: 'proximo' }, 'Próximo segredo em ', contagem),
     ),
   );
   return { no, contagem };

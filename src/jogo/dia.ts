@@ -14,6 +14,8 @@ export const diaDe = (agora: Date) => data.format(agora);
 
 export const diasEntre = (inicio: string, fim: string) => Math.round((Date.parse(fim) - Date.parse(inicio)) / DIA);
 
+export const somarDias = (dia: string, dias: number) => new Date(Date.parse(dia) + dias * DIA).toISOString().slice(0, 10);
+
 export const segundosAteVirada = (agora: Date) => {
   const [h, m, s] = hora.format(agora).split(':').map(Number);
   return 86400 - (h * 3600 + m * 60 + s);

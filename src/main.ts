@@ -5,6 +5,7 @@ import './estilo.css';
 import ordemBruta from './data/ordem.json';
 import personagensBrutos from './data/personagens.json';
 import { dataCurta, diaDe, relogio, segundosAteVirada } from './jogo/dia';
+import { listarPassados } from './jogo/passados';
 import {
   gravarChutes,
   jaEntrou,
@@ -21,22 +22,33 @@ import { abertura, comoJogar } from './tela/dialogos';
 import { botao, el } from './tela/dom';
 import { ficha } from './tela/ficha';
 import { telaFinal } from './tela/final';
+import { diasPassados } from './tela/passados';
 import { logo } from './tela/logo';
 
 const personagens = personagensBrutos as Personagem[];
 const porId = new Map(personagens.map((p) => [p.id, p]));
+const validos = new Set(porId.keys());
 const app = document.querySelector<HTMLElement>('#app')!;
 let pulso = 0;
 
-const jogar = () => {
+const jogar = (escolhido?: string) => {
   clearInterval(pulso);
-  const dia = diaDe(new Date());
+  const hoje = diaDe(new Date());
+  const dia = escolhido ?? hoje;
+  const ehHoje = dia === hoje;
   const numero = numeroDoDia(ordemBruta, dia);
   const resposta = porId.get(idDoDia(ordemBruta, dia))!;
-  const chutes = lerChutes(dia, new Set(porId.keys()));
+  const chutes = lerChutes(dia, validos);
   let contagem: HTMLElement | null = null;
 
   const ajuda = comoJogar();
+  const passados = diasPassados(
+    () => listarPassados(ordemBruta, diaDe(new Date()), (d) => lerChutes(d, validos)),
+    (d) => {
+      jogar(d);
+      scrollTo({ top: 0 });
+    },
+  );
   const vida = el('div', { class: 'vida', role: 'meter', 'aria-label': 'Vidas', 'aria-valuemin': '0', 'aria-valuemax': String(VIDAS) });
   const enchimento = el('span', { class: 'enchimento' });
   const numeroVidas = el('span', { class: 'numero' });
@@ -70,6 +82,7 @@ const jogar = () => {
       numero,
       chutes.map((id) => porId.get(id)!),
       resposta,
+      ehHoje,
     );
     contagem = fim.contagem;
     final.replaceChildren(fim.no);
@@ -89,6 +102,8 @@ const jogar = () => {
         'div',
         { class: 'barra' },
         el('span', { class: 'data' }, `Nº ${numero}, ${dataCurta(dia)}`),
+        !ehHoje && botao('Voltar para hoje', 'discreto', () => jogar()),
+        botao('Dias passados', 'discreto', passados.abrir),
         botao('Como jogar', 'discreto', () => ajuda.showModal()),
       ),
       virada,
@@ -103,9 +118,11 @@ const jogar = () => {
       el('p', { class: 'versao' }, `Versão ${__VERSAO__}`),
     ),
     ajuda,
+    passados.dialogo,
   );
   atualizar();
   if (matchMedia('(pointer: fine)').matches) entrada.focus();
+  if (!ehHoje) return;
 
   pulso = window.setInterval(() => {
     const agora = new Date();
@@ -115,7 +132,7 @@ const jogar = () => {
     }
     clearInterval(pulso);
     if (contagem) contagem.textContent = relogio(0);
-    virada.append(el('span', {}, 'Já é outro dia e há um novo segredo.'), botao('Jogar agora', 'principal', jogar));
+    virada.append(el('span', {}, 'Já é outro dia e há um novo segredo.'), botao('Jogar agora', 'principal', () => jogar()));
   }, 1000);
 };
 

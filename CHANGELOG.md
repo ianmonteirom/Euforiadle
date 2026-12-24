@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.3.0 (24/12/2026)
+
+- Dias passados: dá para jogar os segredos anteriores, do nº 1 até ontem. Cada dia guarda o próprio progresso.
+
 ## 1.2.1 (24/12/2026)
 
 - Ícone do site com fundo transparente.
