@@ -18,6 +18,12 @@ Jogo diário de adivinhação com os personagens da campanha Euforia. Projeto de
 2. Se houver imagem nova, salve em `imagens-originais/` com o `id` como nome e rode `npm run imagens`.
 3. Rode `npm run ordem` e `npm test`.
 
+## Aviso no Discord
+
+`.github/workflows/avisar.yml` roda todo dia às 00:07 de Brasília e manda a mensagem no canal, marcando everyone. O endereço do webhook fica no segredo `DISCORD_WEBHOOK` do repositório e nunca deve ir para o código.
+
+Para testar, abra Actions, "Avisar no Discord", "Run workflow". Com "Marcar everyone" desligado, ninguém é marcado. O GitHub desliga agendamentos após 60 dias sem atividade no repositório; para religar, use "Enable workflow" na mesma página.
+
 ## Versões
 
 O número segue `maior.menor.correção` e fica em `package.json`. O rodapé do jogo mostra a versão no ar, e o `CHANGELOG.md` conta o que mudou em cada uma.

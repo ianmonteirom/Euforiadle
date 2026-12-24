@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.4.0 (24/12/2026)
+
+- Aviso diário no Discord quando o segredo muda.
+
 ## 1.3.0 (24/12/2026)
 
 - Dias passados: dá para jogar os segredos anteriores, do nº 1 até ontem. Cada dia guarda o próprio progresso.
