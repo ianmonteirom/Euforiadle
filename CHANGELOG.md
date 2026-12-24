@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.6.1 (24/12/2026)
+
+- Vanessa na faixa 20-30.
+
 ## 1.6.0 (24/12/2026)
 
 - Idades em faixas de 10 anos, com seta quando a faixa é outra. 19 personagens têm idade.
