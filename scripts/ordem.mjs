@@ -4,9 +4,11 @@ import { readFile, writeFile } from 'node:fs/promises';
 const PADRAO = { arquivo: 'src/data/ordem.json', semente: 20261224 };
 const TOKEN = { arquivo: 'src/data/ordem-token.json', semente: 20270611 };
 const EMOJI = { arquivo: 'src/data/ordem-emoji.json', semente: 20270918 };
+const FRASE = { arquivo: 'src/data/ordem-frase.json', semente: 20271102 };
 const VOLTAS_FUTURAS = 5;
 const DISTANCIA = 15;
 const DISTANCIA_ENTRE_MODOS = 7;
+const TENTATIVAS = 200;
 const DIA = 86400000;
 
 const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
@@ -15,6 +17,7 @@ const emojis = existsSync('src/data/emojis.json') ? JSON.parse(await readFile('s
 const temArte = (p) => existsSync(`public/img/g/${p.imagem}`);
 const candidatosPadrao = personagens.filter((p) => p.sorteavel && (!p.imagem || temArte(p))).map((p) => p.id);
 const candidatosToken = personagens.filter((p) => p.sorteavel && p.imagem && temArte(p)).map((p) => p.id);
+const candidatosFrase = personagens.filter((p) => p.frase).map((p) => p.id);
 const candidatosEmoji = personagens.filter((p) => p.sorteavel && emojis[p.id]).map((p) => p.id);
 
 const gerador = (semente) => () => {
@@ -58,7 +61,7 @@ const afastar = (volta, fixos, anteriores, outras) => {
     const troca = saida.findIndex((id, j) => j >= fixos && j !== i && cabe(id, i) && cabe(saida[i], j));
     if (troca >= 0) [saida[i], saida[troca]] = [saida[troca], saida[i]];
   }
-  return saida;
+  return { volta: saida, conflitos: saida.filter((id, i) => i >= fixos && !cabe(id, i)).length };
 };
 
 const zerar = process.argv.includes('--zerar');
@@ -85,12 +88,18 @@ const gerar = async ({ arquivo, semente }, candidatos, inicio, outras = []) => {
       candidatos.filter((id) => !presentes.has(id)),
       ordem.semente + voltas.length,
     );
-    voltas.push(afastar([...jogados, ...futuros, ...novos], fixos, voltas.flat(), outras));
+    voltas.push(afastar([...jogados, ...futuros, ...novos], fixos, voltas.flat(), outras).volta);
     break;
   }
   for (let i = 0; i < VOLTAS_FUTURAS; i++) {
-    const volta = novaVolta(candidatos, voltas.at(-1), ordem.semente + voltas.length);
-    voltas.push(afastar(volta, 0, voltas.flat(), outras));
+    const anteriores = voltas.flat();
+    let melhor = null;
+    for (let t = 0; t < TENTATIVAS && melhor?.conflitos !== 0; t++) {
+      const volta = novaVolta(candidatos, voltas.at(-1), ordem.semente + voltas.length + t * 1000);
+      const tentativa = afastar(volta, 0, anteriores, outras);
+      if (!melhor || tentativa.conflitos < melhor.conflitos) melhor = tentativa;
+    }
+    voltas.push(melhor.volta);
   }
   await writeFile(arquivo, `${JSON.stringify({ ...ordem, voltas }, null, 1)}\n`);
   console.log(`${arquivo}: ${candidatos.length} personagens no sorteio, ${voltas.flat().length} dias gravados desde ${ordem.inicio}`);
@@ -100,4 +109,5 @@ const gerar = async ({ arquivo, semente }, candidatos, inicio, outras = []) => {
 const padrao = await gerar(PADRAO, candidatosPadrao, hoje);
 const outras = [padrao.voltas.flat()];
 if (candidatosToken.length) outras.push((await gerar(TOKEN, candidatosToken, padrao.inicio, outras)).voltas.flat());
-if (candidatosEmoji.length) await gerar(EMOJI, candidatosEmoji, padrao.inicio, outras);
+if (candidatosEmoji.length) outras.push((await gerar(EMOJI, candidatosEmoji, padrao.inicio, outras)).voltas.flat());
+if (candidatosFrase.length) await gerar(FRASE, candidatosFrase, padrao.inicio, outras);

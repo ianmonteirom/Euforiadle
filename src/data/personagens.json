@@ -13,7 +13,7 @@
     "ocupacoes": ["Estudante", "Investigador paranormal"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "O tempo é relativo. Não é brincadeira.",
     "imagem": "caroline-alencar.webp",
     "sorteavel": true
   },
@@ -31,7 +31,7 @@
     "ocupacoes": ["Advogado", "Investigador paranormal", "Pretendente da Lua de Sangue"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Vamo logo. Tenho que matar o Krevner.",
     "imagem": "gael-castro.webp",
     "sorteavel": true
   },
@@ -49,7 +49,7 @@
     "ocupacoes": ["Investigador paranormal"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Quem tá aí? Vai embora!",
     "imagem": "arthur.webp",
     "sorteavel": true
   },
@@ -67,7 +67,7 @@
     "ocupacoes": ["Baterista", "Investigador paranormal", "Músico"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Tá ouvindo esse chiado?",
     "imagem": "nika.webp",
     "sorteavel": true
   },
@@ -85,7 +85,7 @@
     "ocupacoes": ["Guitarrista", "Investigador paranormal", "Músico"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "E aí gatinha",
     "imagem": "jimi-morello.webp",
     "sorteavel": true
   },
@@ -103,7 +103,7 @@
     "ocupacoes": ["Psicólogo", "Investigador paranormal"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Foi extasiante assistir seu sofrimento.",
     "imagem": "hector-lecto.webp",
     "sorteavel": true
   },
@@ -121,7 +121,7 @@
     "ocupacoes": ["Mercenário", "Investigador paranormal"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Da fumaça eu vim. Pra fumaça eu vou.",
     "imagem": "vicente-navarro.webp",
     "sorteavel": true
   },
@@ -139,7 +139,7 @@
     "ocupacoes": ["Cobaia da N-7", "Investigador paranormal"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Rodrigo, você pode confiar neles.",
     "imagem": "jair.webp",
     "sorteavel": true
   },
@@ -157,7 +157,7 @@
     "ocupacoes": ["Líder dos Caça-Fantasmas", "Investigador paranormal"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Eu sou um líder horrível. Tudo isso foi culpa minha.",
     "imagem": "travis-fontana.webp",
     "sorteavel": true
   },
@@ -175,7 +175,7 @@
     "ocupacoes": ["Caça-fantasma", "Investigador paranormal"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Levante-se. Vamos de novo.",
     "imagem": "vanessa-novak.webp",
     "sorteavel": true
   },
@@ -193,7 +193,7 @@
     "ocupacoes": ["Caça-fantasma", "Investigador paranormal"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "A melhor forma de ficar mais forte é comendo mais.",
     "imagem": "mauricio-muralha.webp",
     "sorteavel": true
   },
@@ -211,7 +211,7 @@
     "ocupacoes": ["Caça-fantasma", "Investigador paranormal"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Feche a porta.",
     "imagem": "daniel.webp",
     "sorteavel": true
   },
@@ -229,7 +229,7 @@
     "ocupacoes": ["Bibliotecária"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Bom dia meninos!",
     "imagem": "dona-neusa.webp",
     "sorteavel": true
   },
@@ -247,7 +247,7 @@
     "ocupacoes": ["Empresário", "Candidato à presidência"],
     "tamanho": null,
     "naoConfirmados": ["idade", "classe"],
-    "frase": null,
+    "frase": "Eu devo agradecê-los. Vocês foram parte crucial do Projeto Euforia.",
     "imagem": "marcos-krevner.webp",
     "sorteavel": true
   },
@@ -265,7 +265,7 @@
     "ocupacoes": ["Guarda pessoal", "Músico"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Foram vocês que roubaram minhas paradas? Espero que vocês sejam fortes.",
     "imagem": "luke.webp",
     "sorteavel": true
   },
@@ -283,7 +283,7 @@
     "ocupacoes": ["Engenheira", "Músico"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Eu teria cuidado onde piso se fosse vocês.",
     "imagem": "juno.webp",
     "sorteavel": true
   },
@@ -301,7 +301,7 @@
     "ocupacoes": ["Guarda pessoal"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Você me abandonou. Você nunca sequer veio atrás de mim.",
     "imagem": "doni-novak.webp",
     "sorteavel": true
   },
@@ -319,7 +319,7 @@
     "ocupacoes": ["Guarda pessoal"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Doni, acho melhor a gente vazar.",
     "imagem": "hera.webp",
     "sorteavel": true
   },
@@ -337,7 +337,7 @@
     "ocupacoes": ["Cientista"],
     "tamanho": null,
     "naoConfirmados": ["classe"],
-    "frase": null,
+    "frase": "Camille, aah Camille...",
     "imagem": "aurelian-voss.webp",
     "sorteavel": true
   },
@@ -355,7 +355,7 @@
     "ocupacoes": ["Cientista"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Não toquem nisso. Vocês não tem noção do que pode acontecer.",
     "imagem": "dr-caio.webp",
     "sorteavel": true
   },
@@ -373,7 +373,7 @@
     "ocupacoes": ["Cientista"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Então são vocês...?",
     "imagem": "dra-samira.webp",
     "sorteavel": true
   },
@@ -391,7 +391,7 @@
     "ocupacoes": ["Cientista", "Médica"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Não me mata por favor!",
     "imagem": "camille-beaumont.webp",
     "sorteavel": true
   },
@@ -409,7 +409,7 @@
     "ocupacoes": ["Cientista"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Não vão para a mina... Acontecem coisas estranhas lá.",
     "imagem": "dr-chico.webp",
     "sorteavel": true
   },
@@ -427,7 +427,7 @@
     "ocupacoes": ["Guitarrista", "Músico"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Então, primeiro você toca esse acorde aqui, depois esse...",
     "imagem": "caio-trem-de-ferro.webp",
     "sorteavel": true
   },
@@ -445,7 +445,7 @@
     "ocupacoes": ["Músico"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "É isso ai mano!!! Trem de Ferro porra!!!",
     "imagem": "gusta.webp",
     "sorteavel": true
   },
@@ -463,7 +463,7 @@
     "ocupacoes": ["Músico"],
     "tamanho": null,
     "naoConfirmados": ["elemento", "estado", "classe"],
-    "frase": null,
+    "frase": "Nika, bora porra. O show vai começar.",
     "imagem": "jorel.webp",
     "sorteavel": true
   },
@@ -499,7 +499,7 @@
     "ocupacoes": null,
     "tamanho": null,
     "naoConfirmados": ["ocupacoes"],
-    "frase": null,
+    "frase": "Eu tô cansado de ser cachorrinho deles. Só me prometam que vão proteger minha família.",
     "imagem": "luigi.webp",
     "sorteavel": true
   },
@@ -517,7 +517,7 @@
     "ocupacoes": null,
     "tamanho": null,
     "naoConfirmados": ["ocupacoes"],
-    "frase": null,
+    "frase": "O meu pai!? O meu pai faz parte disso!?",
     "imagem": "rafael.webp",
     "sorteavel": true
   },
@@ -535,7 +535,7 @@
     "ocupacoes": null,
     "tamanho": null,
     "naoConfirmados": ["ocupacoes"],
-    "frase": null,
+    "frase": "Vai tomar no seu cu moleque! Você deve ser enviado do governo também.",
     "imagem": "donosor.webp",
     "sorteavel": true
   },
@@ -553,7 +553,7 @@
     "ocupacoes": null,
     "tamanho": null,
     "naoConfirmados": ["ocupacoes"],
-    "frase": null,
+    "frase": "Senta aí, fiquem à vontade. Só vou pedir pra não entrarem naquela porta.",
     "imagem": "bruno.webp",
     "sorteavel": true
   },
@@ -571,7 +571,7 @@
     "ocupacoes": null,
     "tamanho": null,
     "naoConfirmados": ["ocupacoes"],
-    "frase": null,
+    "frase": "Vocês são novos aqui? Podem sentar.",
     "imagem": "luana.webp",
     "sorteavel": true
   },
@@ -715,7 +715,7 @@
     "ocupacoes": ["Militar"],
     "tamanho": null,
     "naoConfirmados": ["classe"],
-    "frase": null,
+    "frase": "Até que você se faz de durão. Vamo ver até quando vai conseguir manter isso.",
     "imagem": "alvaro-kurtz.webp",
     "sorteavel": true
   },
@@ -733,7 +733,7 @@
     "ocupacoes": ["Cobaia da N-7"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Suas palavras tão tortas.",
     "imagem": "vera.webp",
     "sorteavel": true
   },
@@ -751,7 +751,7 @@
     "ocupacoes": ["Cobaia da N-7"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "O que aconteceu no hospital não foi culpa sua.",
     "imagem": "iara.webp",
     "sorteavel": true
   },
@@ -769,7 +769,7 @@
     "ocupacoes": ["Cobaia da N-7"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Pode deixar comigo. Vou dar uma geral nessa igreja.",
     "imagem": "rodrigo.webp",
     "sorteavel": true
   },
@@ -787,7 +787,7 @@
     "ocupacoes": ["Cobaia da N-7"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Me ajuda. Está doendo. ME AJUDA",
     "imagem": "sandro.webp",
     "sorteavel": true
   },
@@ -877,7 +877,7 @@
     "ocupacoes": ["Guarda"],
     "tamanho": null,
     "naoConfirmados": ["estado"],
-    "frase": null,
+    "frase": "Bem-vindos ao N-7! Como podemos ajudar?",
     "imagem": "a-12.webp",
     "sorteavel": false
   },
@@ -895,7 +895,7 @@
     "ocupacoes": ["Guarda"],
     "tamanho": null,
     "naoConfirmados": ["estado"],
-    "frase": null,
+    "frase": "Corpo? Que corpo?",
     "imagem": "a-17.webp",
     "sorteavel": false
   },
@@ -931,7 +931,7 @@
     "ocupacoes": ["Pastor"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Eu só peço uma coisa, honestidade.",
     "imagem": "pastor-ewald.webp",
     "sorteavel": true
   },
@@ -949,7 +949,7 @@
     "ocupacoes": ["Benzedeira"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Vocês são enviados da maldição.",
     "imagem": "oma-hilda.webp",
     "sorteavel": true
   },
@@ -967,7 +967,7 @@
     "ocupacoes": ["Dona da venda"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Bem-vindos a loja!",
     "imagem": "dona-erna.webp",
     "sorteavel": true
   },
@@ -985,7 +985,7 @@
     "ocupacoes": ["Pretendente da Lua de Sangue"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Machucado? Eu não lembro de onde ele veio.",
     "imagem": "lukas.webp",
     "sorteavel": true
   },
@@ -1003,7 +1003,7 @@
     "ocupacoes": ["Mecânico"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Verifiquem a fazenda por favor.",
     "imagem": "arno-kuster.webp",
     "sorteavel": true
   },
@@ -1021,7 +1021,7 @@
     "ocupacoes": ["Fazendeiro"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Gigante! Tinha um gigante!",
     "imagem": "egon-kuster.webp",
     "sorteavel": true
   },
@@ -1039,7 +1039,7 @@
     "ocupacoes": null,
     "tamanho": null,
     "naoConfirmados": ["ocupacoes"],
-    "frase": null,
+    "frase": "Obrigada! É pro meu casamento.",
     "imagem": "elisa-kuster.webp",
     "sorteavel": true
   },
@@ -1057,7 +1057,7 @@
     "ocupacoes": null,
     "tamanho": null,
     "naoConfirmados": ["ocupacoes"],
-    "frase": null,
+    "frase": "O meu menino está assim desde quando vocês chegaram.",
     "imagem": "gerda-tesch.webp",
     "sorteavel": true
   },
@@ -1075,7 +1075,7 @@
     "ocupacoes": ["Pretendente da Lua de Sangue"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Ela não vai gostar disso.",
     "imagem": "elmar-tesch.webp",
     "sorteavel": true
   },
@@ -1111,7 +1111,7 @@
     "ocupacoes": null,
     "tamanho": null,
     "naoConfirmados": ["ocupacoes"],
-    "frase": null,
+    "frase": "Vocês precisam ir embora agora.",
     "imagem": "velho-kruger.webp",
     "sorteavel": true
   },
@@ -1165,7 +1165,7 @@
     "ocupacoes": ["Caçador"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Busquem abrigo.",
     "imagem": "hinrich-wodtke.webp",
     "sorteavel": true
   },
@@ -1183,7 +1183,7 @@
     "ocupacoes": ["Músico", "Caçador"],
     "tamanho": null,
     "naoConfirmados": [],
-    "frase": null,
+    "frase": "Muitas vezes nosso papel acaba sendo extremamente ingrato.",
     "imagem": "henning-wodtke.webp",
     "sorteavel": true
   },

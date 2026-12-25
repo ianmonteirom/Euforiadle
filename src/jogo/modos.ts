@@ -1,9 +1,10 @@
 import ordemEmoji from '../data/ordem-emoji.json';
+import ordemFrase from '../data/ordem-frase.json';
 import ordemPadrao from '../data/ordem.json';
 import ordemToken from '../data/ordem-token.json';
 import type { Ordem } from './sorteio';
 
-export type IdModo = 'padrao' | 'token' | 'emoji';
+export type IdModo = 'padrao' | 'token' | 'emoji' | 'frase';
 
 export interface Modo {
   id: IdModo;
@@ -16,6 +17,7 @@ export const MODOS: Record<IdModo, Modo> = {
   padrao: { id: 'padrao', nome: 'Padrão', ordem: ordemPadrao, chave: (dia) => dia },
   token: { id: 'token', nome: 'Token', ordem: ordemToken, chave: (dia) => `token:${dia}` },
   emoji: { id: 'emoji', nome: 'Emoji', ordem: ordemEmoji, chave: (dia) => `emoji:${dia}` },
+  frase: { id: 'frase', nome: 'Frase', ordem: ordemFrase, chave: (dia) => `frase:${dia}` },
 };
 
 export const modoDoEndereco = (hash: string) => 
