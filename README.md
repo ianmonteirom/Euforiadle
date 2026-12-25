@@ -9,7 +9,7 @@ Jogo diário de adivinhação com os personagens da campanha Euforia. Projeto de
 - `npm test`: roda os testes
 - `npm run imagens`: gera as imagens do site a partir de `imagens-originais/<id>.png`
 - `npm run focos`: escolhe o pedaço inicial do token de quem ainda não tem
-- `npm run ordem`: atualiza a ordem do sorteio dos três modos sem mudar os dias passados
+- `npm run ordem`: atualiza a ordem do sorteio dos quatro modos sem mudar os dias passados
 - `npm run ordem -- --zerar`: recomeça a ordem a partir de hoje (só antes do lançamento)
 - `npm run build`: gera o site em `dist/`
 
@@ -18,7 +18,8 @@ Jogo diário de adivinhação com os personagens da campanha Euforia. Projeto de
 1. Edite `src/data/personagens.json`. A idade é uma faixa de 10 anos, como `"30-40"`, e quem está na virada vai para a faixa de cima. Para um campo desconhecido, use `null` e ponha o nome do campo em `naoConfirmados`. `null` fora dessa lista quer dizer que o campo não se aplica.
 2. Se houver imagem nova, salve em `imagens-originais/` com o `id` como nome e rode `npm run imagens`.
 3. Escreva os quatro emojis do personagem em `src/data/emojis.json`, do mais vago ao mais revelador. O conjunto não pode repetir o de outra pessoa.
-4. Rode `npm run focos`, `npm run ordem` e `npm test`.
+4. Se tiver uma fala marcante, escreva em `frase`, sem aspas. Quem fica com `null` não entra no modo Frase, e quem tem frase entra mesmo com `sorteavel` desligado.
+5. Rode `npm run focos`, `npm run ordem` e `npm test`.
 
 Para trocar o pedaço inicial de um token, mude os dois números dele em `src/data/focos.json`: são a posição do canto esquerdo e do topo do recorte, de 0 a 0.91. Se a imagem mudou, apague a linha e rode `npm run focos`.
 
