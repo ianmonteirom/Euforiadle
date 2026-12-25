@@ -24,6 +24,7 @@ import { campoDeBusca } from './tela/busca';
 import { abertura, comoJogar } from './tela/dialogos';
 import { botao, el } from './tela/dom';
 import { painelEmojis } from './tela/emojis';
+import { painelFrase } from './tela/frase';
 import { ficha } from './tela/ficha';
 import { telaFinal } from './tela/final';
 import { diasPassados } from './tela/passados';
@@ -79,7 +80,8 @@ const jogar = (escolhido?: string) => {
   const final = el('div');
   const fichas = el('div', { class: 'fichas', 'aria-live': 'polite' });
   const token = modo.id === 'token' ? visor(resposta, focos[resposta.id]) : null;
-  const painel = modo.id === 'emoji' ? painelEmojis(emojis[resposta.id]) : null;
+  const painel =
+    modo.id === 'emoji' ? painelEmojis(emojis[resposta.id]) : modo.id === 'frase' ? painelFrase(resposta) : null;
   const vazio = el('p', { class: 'comeco' }, 'O arquivo está em branco. Comece com um nome.');
 
   const { raiz, entrada } = campoDeBusca(

@@ -1,5 +1,6 @@
 import { EMOJIS } from '../jogo/emojis';
 import type { IdModo } from '../jogo/modos';
+import { PISTAS } from '../jogo/pistas';
 import { VIDAS } from '../jogo/progresso';
 import { botao, el } from './dom';
 import { logo } from './logo';
@@ -51,7 +52,21 @@ const ajudaEmoji = () => [
   el('p', {}, 'O segredo deste modo não é o mesmo dos outros, e cada modo tem as próprias vidas.'),
 ];
 
-const AJUDAS: Record<IdModo, () => HTMLElement[]> = { padrao: ajudaPadrao, token: ajudaToken, emoji: ajudaEmoji };
+const ajudaFrase = () => [
+  el(
+    'p',
+    {},
+    `Todo dia, à meia-noite de Brasília, uma frase dita na campanha vira o desafio. Ela é a mesma para todo mundo, e você tem ${VIDAS} vidas para descobrir quem disse.`,
+  ),
+  el(
+    'p',
+    {},
+    `Chute um nome. Cada erro gasta uma vida. Com ${PISTAS[0].erros} erros, aparece onde a pessoa surge na campanha. Com ${PISTAS[1].erros}, a que ela está associada.`,
+  ),
+  el('p', {}, 'O segredo deste modo não é o mesmo dos outros, e cada modo tem as próprias vidas.'),
+];
+
+const AJUDAS: Record<IdModo, () => HTMLElement[]> = { padrao: ajudaPadrao, token: ajudaToken, emoji: ajudaEmoji, frase: ajudaFrase };
 
 export const comoJogar = (modo: IdModo) => {
   const dialogo = el('dialog', { class: 'ajuda', 'aria-labelledby': 'titulo-ajuda' });
@@ -70,7 +85,7 @@ export const abertura = (aoComecar: () => void) =>
     'main',
     { class: 'abertura' },
     logo(),
-    el('p', { class: 'chamada' }, 'Três segredos por dia, um em cada modo. Dez vidas para descobrir quem é.'),
+    el('p', { class: 'chamada' }, 'Quatro segredos por dia, um em cada modo. Dez vidas para descobrir quem é.'),
     el(
       'div',
       { class: 'aviso' },

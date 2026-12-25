@@ -574,7 +574,54 @@ footer {
   border: 1px solid var(--rosa);
   box-shadow: 0 0 20px #ff1f5533;
 }
+.frase {
+  width: min(560px, 100%);
+  margin: 0;
+  padding: 26px 22px;
+  text-align: center;
+  font-size: clamp(23px, 6vw, 30px);
+  line-height: 1.3;
+  overflow-wrap: break-word;
+  background: radial-gradient(circle at 50% 40%, #7d1730, #3d1420 65%, #1c0b12);
+  border: 1px solid var(--rosa);
+  border-radius: 14px;
+  box-shadow: 0 0 40px #ff1f5540;
+}
+.pistas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: min(560px, 100%);
+  margin: 0;
+}
+.pistas:empty {
+  display: none;
+}
+.pistas div {
+  flex: 1 1 200px;
+  padding: 10px 14px;
+  text-align: center;
+  background: var(--papel-alto);
+  border: 1px solid var(--traco);
+  border-radius: 10px;
+}
+.pistas dt {
+  font: 14px/1.3 var(--mono);
+  color: var(--suave);
+}
+.pistas dd {
+  margin: 0;
+}
 @media (max-width: 620px) {
+  .abas {
+    gap: 6px;
+  }
+  .abas a {
+    flex: 1 1 0;
+    padding: 9px 4px;
+    font-size: clamp(14px, 4.2vw, 17px);
+  }
   .moldura {
     width: min(300px, 100%);
   }
