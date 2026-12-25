@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.9.1 (25/12/2026)
+
+- Hera agora é do elemento Morte.
+
 ## 1.9.0 (24/12/2026)
 
 - Modo novo, Frase: descubra quem disse a frase do dia. Com 3 e com 6 erros aparece uma pista. São 50 frases, com segredo, vidas, dias passados e resultado próprios.
