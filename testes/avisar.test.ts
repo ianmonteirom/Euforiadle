@@ -3,7 +3,7 @@ import type { AddressInfo } from 'node:net';
 import { describe, expect, it } from 'vitest';
 import ordem from '../src/data/ordem.json';
 import personagens from '../src/data/personagens.json';
-import { enviarAviso, montarAviso } from '../scripts/avisar.mjs';
+import { enviarAviso, jaAvisou, montarAviso } from '../scripts/avisar.mjs';
 
 const site = 'https://exemplo.test/';
 
@@ -38,6 +38,15 @@ describe('aviso no Discord', () => {
     const aviso = montarAviso(new Date(), ordem.inicio, site, false);
     expect(aviso.content).not.toContain('@');
     expect(aviso.allowed_mentions.parse).toEqual([]);
+  });
+
+  it('não repete o aviso no mesmo dia de Brasília', () => {
+    const execucao = (created_at: string, display_title = 'Aviso do dia', conclusion = 'success') => ({ created_at, display_title, conclusion });
+    const agora = new Date('2026-12-25T03:47:00Z');
+    expect(jaAvisou([execucao('2026-12-25T03:07:00Z')], agora)).toBe(true);
+    expect(jaAvisou([execucao('2026-12-25T02:50:00Z')], agora)).toBe(false);
+    expect(jaAvisou([execucao('2026-12-25T03:07:00Z', 'Teste')], agora)).toBe(false);
+    expect(jaAvisou([execucao('2026-12-25T03:07:00Z', 'Aviso do dia', 'failure')], agora)).toBe(false);
   });
 
   it('nunca conta quem é o segredo', () => {

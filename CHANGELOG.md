@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.9.2 (25/12/2026)
+
+- O aviso no Discord tenta mais de um horário e nunca repete no mesmo dia.
+
 ## 1.9.1 (25/12/2026)
 
 - Hera agora é do elemento Morte.

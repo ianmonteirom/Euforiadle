@@ -1,8 +1,13 @@
 name: Avisar no Discord
+run-name: ${{ (github.event_name == 'schedule' || inputs.marcar) && 'Aviso do dia' || 'Teste' }}
 
 on:
   schedule:
     - cron: '7 3 * * *'
+    - cron: '22 3 * * *'
+    - cron: '47 3 * * *'
+    - cron: '17 4 * * *'
+    - cron: '7 5 * * *'
   workflow_dispatch:
     inputs:
       marcar:
@@ -12,6 +17,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: aviso
@@ -29,5 +35,6 @@ jobs:
       - run: node scripts/avisar.mjs
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          GITHUB_TOKEN: ${{ github.token }}
           SITE: https://ianmonteirom.github.io/Euforiadle/
           MARCAR: ${{ github.event_name == 'schedule' || inputs.marcar }}

@@ -25,7 +25,7 @@ Para trocar o pedaço inicial de um token, mude os dois números dele em `src/da
 
 ## Aviso no Discord
 
-`.github/workflows/avisar.yml` roda todo dia às 00:07 de Brasília e manda a mensagem no canal, marcando everyone. O endereço do webhook fica no segredo `DISCORD_WEBHOOK` do repositório e nunca deve ir para o código.
+`.github/workflows/avisar.yml` tenta mandar a mensagem no canal, marcando everyone, às 00:07, 00:22, 00:47, 01:17 e 02:07 de Brasília. O GitHub às vezes atrasa ou pula um horário, e só a primeira tentativa que der certo no dia envia. O endereço do webhook fica no segredo `DISCORD_WEBHOOK` do repositório e nunca deve ir para o código.
 
 Para testar, abra Actions, "Avisar no Discord", "Run workflow". Com "Marcar everyone" desligado, ninguém é marcado. O GitHub desliga agendamentos após 60 dias sem atividade no repositório; para religar, use "Enable workflow" na mesma página.
 
