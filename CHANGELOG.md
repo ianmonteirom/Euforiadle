@@ -1,8 +1,8 @@
 # Histórico de versões
 
-## 1.9.2 (25/12/2026)
+## 1.9.2 (26/12/2026)
 
-- O aviso no Discord tenta mais de um horário e nunca repete no mesmo dia.
+- O aviso no Discord sai à meia-noite, sem depender da pontualidade do GitHub, e nunca repete no mesmo dia.
 
 ## 1.9.1 (25/12/2026)
 

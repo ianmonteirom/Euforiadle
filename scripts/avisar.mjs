@@ -1,21 +1,24 @@
-import { readFile } from 'node:fs/promises';
+import { appendFile, readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const DIA = 86400000;
+const MEIO_DIA = 12 * 3600;
+const ESPERA_MAXIMA = 5.6 * 3600;
+const FOLGA = 5;
+
 const diaDe = (data) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(data);
 
-export const jaAvisou = (execucoes, agora) =>
-  execucoes.some(
-    (e) => e.display_title === 'Aviso do dia' && e.conclusion === 'success' && diaDe(new Date(e.created_at)) === diaDe(agora),
-  );
+const segundosDoDia = (data) => {
+  const hora = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', timeStyle: 'medium' }).format(data);
+  const [h, m, s] = hora.split(':').map(Number);
+  return h * 3600 + m * 60 + s;
+};
 
-const buscarExecucoes = async (repositorio, chave) => {
-  const resposta = await fetch(
-    `https://api.github.com/repos/${repositorio}/actions/workflows/avisar.yml/runs?status=success&per_page=50`,
-    { headers: { Authorization: `Bearer ${chave}`, Accept: 'application/vnd.github+json' } },
-  );
-  if (!resposta.ok) throw new Error(`O GitHub não listou os avisos anteriores (${resposta.status}).`);
-  return (await resposta.json()).workflow_runs;
+export const planejar = (agora) => {
+  const segundos = segundosDoDia(agora);
+  if (segundos < MEIO_DIA) return { dia: diaDe(agora), espera: 0 };
+  const espera = 86400 - segundos + FOLGA;
+  return espera <= ESPERA_MAXIMA ? { dia: diaDe(new Date(agora.getTime() + espera * 1000)), espera } : null;
 };
 
 export const montarAviso = (agora, inicio, site, marcar) => {
@@ -51,16 +54,25 @@ export const enviarAviso = async (webhook, aviso, tentativas = 3) => {
   if (!resposta.ok) throw new Error(`O Discord recusou o aviso (${resposta.status}).`);
 };
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { DISCORD_WEBHOOK: webhook, SITE: site, MARCAR, GITHUB_REPOSITORY: repositorio, GITHUB_TOKEN: chave } = process.env;
-  const marcar = MARCAR === 'true';
-  if (!webhook) {
-    console.log('::warning::O segredo DISCORD_WEBHOOK ainda não foi criado. Nenhum aviso foi enviado.');
-  } else if (marcar && jaAvisou(await buscarExecucoes(repositorio, chave), new Date())) {
-    console.log('O aviso de hoje já foi enviado.');
-  } else {
-    const { inicio } = JSON.parse(await readFile(new URL('../src/data/ordem.json', import.meta.url), 'utf8'));
-    await enviarAviso(webhook.trim(), montarAviso(new Date(), inicio, site, marcar));
-    console.log('Aviso enviado.');
+const esperar = async () => {
+  const plano = planejar(new Date());
+  if (!plano) {
+    console.log('Ainda é cedo. Outra execução espera a meia-noite.');
+    return;
   }
+  console.log(`Aviso de ${plano.dia}, em ${Math.round(plano.espera / 60)} minutos.`);
+  await new Promise((ok) => setTimeout(ok, plano.espera * 1000));
+  await appendFile(process.env.GITHUB_OUTPUT, `dia=${plano.dia}\n`);
+};
+
+const enviar = async () => {
+  const { DISCORD_WEBHOOK: webhook, SITE: site, MARCAR: marcar } = process.env;
+  if (!webhook) throw new Error('O segredo DISCORD_WEBHOOK não foi criado.');
+  const { inicio } = JSON.parse(await readFile(new URL('../src/data/ordem.json', import.meta.url), 'utf8'));
+  await enviarAviso(webhook.trim(), montarAviso(new Date(), inicio, site, marcar === 'true'));
+  console.log('Aviso enviado.');
+};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await (process.argv[2] === 'esperar' ? esperar() : enviar());
 }
