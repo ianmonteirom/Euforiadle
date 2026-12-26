@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.10.0 (26/12/2026)
+
+- Ao terminar os quatro modos do dia, um botão copia os quatro resultados de uma vez. O de cada modo continua disponível.
+
 ## 1.9.1 (25/12/2026)
 
 - Hera agora é do elemento Morte.

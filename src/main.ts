@@ -5,7 +5,7 @@ import './estilo.css';
 import emojisBrutos from './data/emojis.json';
 import focosBrutos from './data/focos.json';
 import personagensBrutos from './data/personagens.json';
-import { textoCompartilhar, textoCompartilharSimples } from './jogo/compartilhar';
+import { type Partida, textoCompartilhar, textoCompartilharSimples, textoCompartilharTodos } from './jogo/compartilhar';
 import { dataCurta, diaDe, relogio, segundosAteVirada } from './jogo/dia';
 import { type Modo, modoDoEndereco, MODOS, outrosModos } from './jogo/modos';
 import { listarPassados } from './jogo/passados';
@@ -103,6 +103,20 @@ const jogar = (escolhido?: string) => {
     return outro ? el('a', { class: 'convite', href: `#${outro.id}` }, `Jogar o modo ${outro.nome}`) : null;
   };
 
+  const partidasDoDia = (): Partida[] | null => {
+    const partidas = Object.values(MODOS).map((m) => ({
+      modo: m,
+      chutes: m.id === modo.id ? chutes : lerChutes(m.chave(dia), validos),
+      resposta: idDoDia(m.ordem, dia),
+    }));
+    if (partidas.some((p) => situacao(p.chutes, p.resposta) === 'jogando')) return null;
+    return partidas.map((p) => ({
+      modo: p.modo,
+      chutes: p.chutes.map((id) => porId.get(id)!),
+      resposta: porId.get(p.resposta)!,
+    }));
+  };
+
   const atualizar = (rolar = false) => {
     const vidas = vidasRestantes(chutes, resposta.id);
     enchimento.style.width = `${(vidas / VIDAS) * 100}%`;
@@ -118,6 +132,7 @@ const jogar = (escolhido?: string) => {
     token?.no.remove();
     painel?.revelar();
     const nomes = chutes.map((id) => porId.get(id)!);
+    const partidas = partidasDoDia();
     const fim = telaFinal(
       nomes,
       resposta,
@@ -126,6 +141,7 @@ const jogar = (escolhido?: string) => {
         noPadrao
           ? textoCompartilhar(numero, nomes, resposta, ENDERECO)
           : textoCompartilharSimples(modo, numero, nomes, resposta, ENDERECO),
+      partidas && (() => textoCompartilharTodos(numero, partidas, ENDERECO)),
       ehHoje ? convite() : null,
     );
     contagem = fim.contagem;
