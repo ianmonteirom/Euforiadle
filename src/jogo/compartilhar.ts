@@ -9,7 +9,7 @@ export interface Partida {
   resposta: Personagem;
 }
 
-const placar = (chutes: Personagem[], resposta: Personagem) =>
+export const placar = (chutes: Personagem[], resposta: Personagem) =>
   `${chutes.some((c) => c.id === resposta.id) ? chutes.length : 'X'}/${VIDAS}`;
 
 const titulo = (nome: string, numero: number, chutes: Personagem[], resposta: Personagem) =>

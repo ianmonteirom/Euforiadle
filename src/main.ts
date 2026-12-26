@@ -21,7 +21,7 @@ import {
 import { idDoDia, numeroDoDia } from './jogo/sorteio';
 import type { Personagem } from './jogo/tipos';
 import { campoDeBusca } from './tela/busca';
-import { abertura, comoJogar } from './tela/dialogos';
+import { abertura, comoJogar, diaCompleto } from './tela/dialogos';
 import { botao, el } from './tela/dom';
 import { painelEmojis } from './tela/emojis';
 import { painelFrase } from './tela/frase';
@@ -40,6 +40,7 @@ const emojis: Record<string, string[]> = emojisBrutos;
 const porId = new Map(personagens.map((p) => [p.id, p]));
 const validos = new Set(porId.keys());
 const app = document.querySelector<HTMLElement>('#app')!;
+const ESPERA_POPUP = 1200;
 let pulso = 0;
 
 const abas = (atual: Modo) =>
@@ -133,6 +134,7 @@ const jogar = (escolhido?: string) => {
     painel?.revelar();
     const nomes = chutes.map((id) => porId.get(id)!);
     const partidas = partidasDoDia();
+    const compartilharTodos = partidas && (() => textoCompartilharTodos(numero, partidas, ENDERECO));
     const fim = telaFinal(
       nomes,
       resposta,
@@ -141,7 +143,7 @@ const jogar = (escolhido?: string) => {
         noPadrao
           ? textoCompartilhar(numero, nomes, resposta, ENDERECO)
           : textoCompartilharSimples(modo, numero, nomes, resposta, ENDERECO),
-      partidas && (() => textoCompartilharTodos(numero, partidas, ENDERECO)),
+      compartilharTodos,
       ehHoje ? convite() : null,
     );
     contagem = fim.contagem;
@@ -149,6 +151,14 @@ const jogar = (escolhido?: string) => {
     if (rolar) {
       scrollTo({ top: 0 });
       fim.no.focus({ preventScroll: true });
+      if (ehHoje && partidas && compartilharTodos) {
+        const completo = diaCompleto(partidas, compartilharTodos);
+        setTimeout(() => {
+          if (!fim.no.isConnected || document.querySelector('dialog[open]')) return;
+          app.append(completo);
+          completo.showModal();
+        }, ESPERA_POPUP);
+      }
     }
   };
 

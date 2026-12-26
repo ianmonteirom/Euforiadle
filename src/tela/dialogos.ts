@@ -1,7 +1,9 @@
+import { type Partida, placar } from '../jogo/compartilhar';
 import { EMOJIS } from '../jogo/emojis';
 import type { IdModo } from '../jogo/modos';
 import { PISTAS } from '../jogo/pistas';
 import { VIDAS } from '../jogo/progresso';
+import { copiar } from './copiar';
 import { botao, el } from './dom';
 import { logo } from './logo';
 
@@ -77,6 +79,40 @@ export const comoJogar = (modo: IdModo) => {
     botao('Entendi', 'principal', () => dialogo.close()),
   );
   dialogo.addEventListener('click', (e) => e.target === dialogo && dialogo.close());
+  return dialogo;
+};
+
+export const diaCompleto = (partidas: Partida[], compartilhar: () => string) => {
+  const dialogo = el('dialog', { class: 'ajuda', 'aria-labelledby': 'titulo-completo' });
+  const area = el('div');
+  const aviso = el('p', { class: 'copiado', role: 'status' });
+  dialogo.append(
+    el('h2', { id: 'titulo-completo' }, 'Você completou o dia'),
+    el('p', {}, 'Os quatro modos de hoje terminaram. Que tal compartilhar o resultado agora?'),
+    el(
+      'ul',
+      { class: 'resumo' },
+      ...partidas.map(({ modo, chutes, resposta }) => {
+        const venceu = chutes.some((c) => c.id === resposta.id);
+        return el(
+          'li',
+          {},
+          el('span', {}, modo.nome),
+          cor(venceu ? 'verde' : 'vermelho', venceu ? '✓' : '✕', placar(chutes, resposta)),
+        );
+      }),
+    ),
+    el(
+      'div',
+      { class: 'acoes' },
+      botao('Compartilhar os 4 modos', 'principal', () => void copiar(compartilhar(), area, aviso)),
+      botao('Fechar', 'discreto', () => dialogo.close()),
+    ),
+    area,
+    aviso,
+  );
+  dialogo.addEventListener('click', (e) => e.target === dialogo && dialogo.close());
+  dialogo.addEventListener('close', () => dialogo.remove());
   return dialogo;
 };
 
