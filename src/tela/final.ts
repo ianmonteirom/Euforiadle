@@ -22,6 +22,7 @@ export const telaFinal = (
   resposta: Personagem,
   ehHoje: boolean,
   compartilhar: () => string,
+  compartilharTodos: (() => string) | null,
   convite: HTMLElement | null,
 ) => {
   const venceu = chutes.some((c) => c.id === resposta.id);
@@ -44,7 +45,13 @@ export const telaFinal = (
           ? `Você acertou em ${chutes.length} ${chutes.length === 1 ? 'tentativa' : 'tentativas'}.`
           : `Suas ${VIDAS} vidas acabaram.`,
       ),
-      botao('Compartilhar resultado', 'principal', () => void copiar(compartilhar(), area, aviso)),
+      compartilharTodos &&
+        botao('Compartilhar os 4 modos', 'principal', () => void copiar(compartilharTodos(), area, aviso)),
+      botao(
+        compartilharTodos ? 'Compartilhar só este modo' : 'Compartilhar resultado',
+        compartilharTodos ? 'discreto' : 'principal',
+        () => void copiar(compartilhar(), area, aviso),
+      ),
       area,
       aviso,
       convite,
