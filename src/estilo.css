@@ -423,6 +423,22 @@ footer {
 .legenda li {
   margin: 8px 0;
 }
+.resumo {
+  display: grid;
+  gap: 8px;
+  max-width: 260px;
+  margin: 16px 0;
+}
+.resumo li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 .dias {
   display: grid;
   gap: 8px;

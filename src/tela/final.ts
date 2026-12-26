@@ -1,21 +1,9 @@
 import { relogio, segundosAteVirada } from '../jogo/dia';
 import { VIDAS } from '../jogo/progresso';
 import type { Personagem } from '../jogo/tipos';
+import { copiar } from './copiar';
 import { botao, el } from './dom';
 import { imagemDe } from './imagem';
-
-const copiar = async (texto: string, area: HTMLElement, aviso: HTMLElement) => {
-  try {
-    await navigator.clipboard.writeText(texto);
-    aviso.textContent = 'Resultado copiado.';
-  } catch {
-    const caixa = el('textarea', { readonly: '', rows: '8', 'aria-label': 'Resultado para copiar' });
-    caixa.value = texto;
-    area.replaceChildren(caixa);
-    caixa.select();
-    aviso.textContent = 'Copie o texto acima.';
-  }
-};
 
 export const telaFinal = (
   chutes: Personagem[],

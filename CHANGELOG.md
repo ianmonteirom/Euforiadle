@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 1.11.0 (26/12/2026)
+
+- Ao terminar o quarto modo do dia, uma janela mostra os quatro placares e convida a compartilhar.
+
 ## 1.10.0 (26/12/2026)
 
 - Ao terminar os quatro modos do dia, um botão copia os quatro resultados de uma vez. O de cada modo continua disponível.
