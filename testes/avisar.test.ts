@@ -3,7 +3,7 @@ import type { AddressInfo } from 'node:net';
 import { describe, expect, it } from 'vitest';
 import ordem from '../src/data/ordem.json';
 import personagens from '../src/data/personagens.json';
-import { enviarAviso, montarAviso } from '../scripts/avisar.mjs';
+import { enviarAviso, montarAviso, planejar } from '../scripts/avisar.mjs';
 
 const site = 'https://exemplo.test/';
 
@@ -38,6 +38,21 @@ describe('aviso no Discord', () => {
     const aviso = montarAviso(new Date(), ordem.inicio, site, false);
     expect(aviso.content).not.toContain('@');
     expect(aviso.allowed_mentions.parse).toEqual([]);
+  });
+
+  it('quem chega à noite espera a meia-noite de Brasília e avisa o dia seguinte', () => {
+    expect(planejar(new Date('2026-12-26T02:00:00Z'))).toEqual({ dia: '2026-12-26', espera: 3605 });
+    expect(planejar(new Date('2026-12-31T21:30:00Z'))).toEqual({ dia: '2027-01-01', espera: 5.5 * 3600 + 5 });
+  });
+
+  it('quem chega atrasado, até o meio-dia, avisa na hora', () => {
+    expect(planejar(new Date('2026-12-26T03:00:00Z'))).toEqual({ dia: '2026-12-26', espera: 0 });
+    expect(planejar(new Date('2026-12-26T10:15:00Z'))).toEqual({ dia: '2026-12-26', espera: 0 });
+  });
+
+  it('quem chega à tarde não faz nada', () => {
+    expect(planejar(new Date('2026-12-26T15:00:00Z'))).toBeNull();
+    expect(planejar(new Date('2026-12-26T21:00:00Z'))).toBeNull();
   });
 
   it('nunca conta quem é o segredo', () => {
